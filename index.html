@@ -345,6 +345,7 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .card .pic.ph img{height:200px}
 .blc .pic.ph img{height:180px}
 .tph{display:block;width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--s2)}
+img.tph.bad{opacity:.25}
 .sh td:first-child:has(.tph){width:76px}
 .crl{font-size:13px;color:var(--mu);padding-left:18px}
 .crl a{color:var(--mu)}
@@ -641,25 +642,27 @@ const SPLAT={'s:smrk ztepilý':'Picea abies','s:jedle bělokorá':'Abies alba','
 'h:hřib smrkový':'Boletus edulis','h:muchomůrka zelená':'Amanita phalloides','h:muchomůrka červená':'Amanita muscaria','h:bedla vysoká':'Macrolepiota procera','h:liška obecná':'Cantharellus cibarius','h:václavka obecná':'Armillaria mellea','h:choroš šupinatý':'Cerioporus squamosus','h:troudnatec kopytovitý':'Fomes fomentarius',
 'z:ježek západní':'Erinaceus europaeus','z:krtek obecný':'Talpa europaea','z:netopýr':'Pipistrellus pipistrellus','z:veverka obecná':'Sciurus vulgaris','z:liška obecná':'Vulpes vulpes','z:jezevec lesní':'Meles meles','z:srnec obecný':'Capreolus capreolus','z:prase divoké':'Sus scrofa','z:zajíc polní':'Lepus europaeus','z:sýkora koňadra':'Parus major','z:kos černý':'Turdus merula','z:červenka obecná':'Erithacus rubecula','z:strakapoud velký':'Dendrocopos major','z:káně lesní':'Buteo buteo','z:poštolka obecná':'Falco tinnunculus','z:sova pálená':'Tyto alba','z:ledňáček říční':'Alcedo atthis','z:vlaštovka obecná':'Hirundo rustica','z:jiřička obecná':'Delichon urbicum','z:zmije obecná':'Vipera berus','z:užovka obojková':'Natrix natrix','z:slepýš křehký':'Anguis fragilis','z:mlok skvrnitý':'Salamandra salamandra','z:ropucha obecná':'Bufo bufo','z:roháč obecný':'Lucanus cervus','z:slunéčko sedmitečné':'Coccinella septempunctata','z:babočka paví oko':'Aglais io','z:křižák obecný':'Araneus diadematus'};
 const SPL=SP.map(r=>SPLAT[r[0]+':'+r[1]]||null);
-const PHK='choros-ph-v1',PHAGE=30*864e5;
-let PH={},phTs=0,phP=null,phQ=false,phPre=false,curSheet=null;
+const PHK='choros-ph-v2',PHAGE=30*864e5;
+let PH={},phTs=0,phP=null,phQ=false,phPre=false,curSheet=null,phErr='',phBadN=0;
 try{const c=JSON.parse(localStorage.getItem(PHK)||'null');if(c&&c.d&&typeof c.d==='object'){PH=c.d;phTs=+c.ts||0}}catch(e){}
 const phReady=()=>Object.keys(PH).length>=8;
 const phFresh=()=>phReady()&&Date.now()-phTs<PHAGE;
 const phTxt=h=>{const d=new DOMParser().parseFromString(String(h||''),'text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim().slice(0,90)};
-const wapi=(host,params)=>fetch(`https://${host}/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',...params}),{headers:{'Api-User-Agent':'ChorosTrenink/1.0 (https://eldazaba.github.io/choros/)'}}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+const wapi=(host,params)=>fetch(`https://${host}/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',maxage:'86400',smaxage:'86400',...params}),{credentials:'omit',cache:'default'}).then(r=>{if(!r.ok)throw new Error(host+' HTTP '+r.status);return r.json()}).then(j=>{if(j&&j.error)throw new Error(host+': '+(j.error.code||'chyba'));return j});
+const phFP=f=>'https://en.wikipedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=500';
 function phLoad(){if(phFresh())return Promise.resolve(PH);if(phP)return phP;
-phP=(async()=>{const out={},idx=SPL.map((l,i)=>l?i:-1).filter(i=>i>=0);
-for(let s0=0;s0<idx.length;s0+=40){const part=idx.slice(s0,s0+40),j=await wapi('en.wikipedia.org',{prop:'pageimages',piprop:'thumbnail|name',pithumbsize:'500',redirects:'1',titles:part.map(i=>SPL[i]).join('|')}),q=j.query||{},nm={},rd={},pg={};
+phP=(async()=>{const out={},idx=SPL.map((l,i)=>l?i:-1).filter(i=>i>=0);phErr='';
+for(let s0=0;s0<idx.length;s0+=40){const part=idx.slice(s0,s0+40);try{const j=await wapi('en.wikipedia.org',{prop:'pageimages',piprop:'name',redirects:'1',titles:part.map(i=>SPL[i]).join('|')}),q=j.query||{},nm={},rd={},pg={};
 (q.normalized||[]).forEach(x=>nm[x.from]=x.to);(q.redirects||[]).forEach(x=>rd[x.from]=x.to);(q.pages||[]).forEach(p=>pg[p.title]=p);
-part.forEach(i=>{let t=nm[SPL[i]]||SPL[i];t=rd[t]||t;const p=pg[t],u=p&&p.thumbnail&&p.thumbnail.source;if(p&&typeof p.pageimage==='string'&&typeof u==='string'&&/^https:\/\/upload\.wikimedia\.org\//.test(u))out[i]={u,f:p.pageimage,a:'',l:'',c:0}})}
+part.forEach(i=>{let t=nm[SPL[i]]||SPL[i];t=rd[t]||t;const p=pg[t];if(p&&typeof p.pageimage==='string'&&p.pageimage)out[i]={u:phFP(p.pageimage),f:p.pageimage,a:'',l:'',c:0}})}catch(e){phErr=String(e&&e.message||e)}}
 const files=[...new Set(Object.values(out).map(o=>o.f))];
-for(let s0=0;s0<files.length;s0+=40){try{const j=await wapi('commons.wikimedia.org',{prop:'imageinfo',iiprop:'extmetadata',iiextmetadatafilter:'Artist|LicenseShortName',titles:files.slice(s0,s0+40).map(f=>'File:'+f).join('|')}),meta={};
-((j.query||{}).pages||[]).forEach(p=>{const m=p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].extmetadata;if(m)meta[p.title.replace(/ /g,'_')]={a:phTxt(m.Artist&&m.Artist.value),l:phTxt(m.LicenseShortName&&m.LicenseShortName.value)}});
-Object.values(out).forEach(o=>{const m=meta['File:'+o.f.replace(/ /g,'_')];if(m){o.a=m.a;o.l=m.l;o.c=1}})}catch(e){}}
-if(Object.keys(out).length>=8){PH=out;phTs=Date.now();try{localStorage.setItem(PHK,JSON.stringify({ts:phTs,d:out}))}catch(e){}}
-phP=null;phApply();if(!phReady())throw new Error('nic');return PH})().catch(e=>{phP=null;$$('[data-phi] .phl').forEach(x=>x.textContent='Fotka potřebuje internet.');throw e});
+for(let s0=0;s0<files.length;s0+=40){try{const j=await wapi('commons.wikimedia.org',{prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'500',iiextmetadatafilter:'Artist|LicenseShortName',titles:files.slice(s0,s0+40).map(f=>'File:'+f).join('|')}),meta={};
+((j.query||{}).pages||[]).forEach(p=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii)return;const m=ii.extmetadata||{};meta[p.title.replace(/ /g,'_')]={a:phTxt(m.Artist&&m.Artist.value),l:phTxt(m.LicenseShortName&&m.LicenseShortName.value),t:ii.thumburl||ii.url||''}});
+Object.values(out).forEach(o=>{const m=meta['File:'+o.f.replace(/ /g,'_')];if(m){o.a=m.a;o.l=m.l;o.c=1;if(/^https:\/\/upload\.wikimedia\.org\//.test(m.t))o.u=m.t}})}catch(e){if(!phErr)phErr=String(e&&e.message||e)}}
+if(Object.keys(out).length>=8){PH=out;phTs=Date.now();phBadN=0;try{localStorage.setItem(PHK,JSON.stringify({ts:phTs,d:out}))}catch(e){}}
+phP=null;phApply();if(!phReady())throw new Error(phErr||'Wikipedie nevrátila žádné fotky');return PH})().catch(e=>{phP=null;phErr=String(e&&e.message||e);$$('[data-phi] .phl').forEach(x=>x.textContent='Fotka se nenačetla. Zkontroluj internet.');throw e});
 return phP}
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||!/wiki(pedia|media)\.org/.test(t.src||''))return;phBadN++;const bad=t.src;if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.open(k).then(c=>c.delete(bad)))).catch(()=>{});const w=t.closest('.pic.ph');if(w)w.innerHTML='<span class="phl">Fotka se nenačetla.</span>';else t.classList.add('bad')},true);
 const phLink=o=>(o.c?'https://commons.wikimedia.org/wiki/File:':'https://en.wikipedia.org/wiki/File:')+encodeURIComponent(o.f);
 const phCred=o=>`Foto: ${esc(o.a||'Wikimedia Commons')}${o.l?', '+esc(o.l):''}`;
 function phFig(i){const o=PH[i];if(!o){phLoad().catch(()=>{});return `<span class="pic ph" data-phi="${i}"><span class="phl">Načítám fotku…</span></span>`}return `<span class="pic ph"><img src="${esc(o.u)}" alt="Fotka k poznávačce" decoding="async"><span class="cr">${phCred(o)}</span></span>`}
@@ -681,7 +684,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden){$
 let PZ=null;
 const PZS=[{id:'b',n:'Kytky'},{id:'s',n:'Stromy'},{id:'h',n:'Houby'},{id:'z',n:'Zvířata'},{id:'all',n:'Všechno'}];
 function pzStart(set){PL.set=set;const go=()=>{const idx=SP.map((r,i)=>i).filter(i=>PH[i]&&(set==='all'||SP[i][0]===set));
-if(idx.length<4){$('#pl').innerHTML=head('pz')+`<div class="res"><h2>Fotky se nenačetly.</h2><p class="mu">Poznávačka potřebuje poprvé internet, aby si stáhla fotky. Potom už funguje i bez signálu.</p><div class="row"><button class="btn pri" id="p-again">Zkusit znovu</button></div></div>`;show('play');return}
+if(idx.length<4){$('#pl').innerHTML=head('pz')+`<div class="res"><h2>Fotky se nenačetly.</h2><p class="mu">Poznávačka potřebuje poprvé internet, aby si stáhla fotky. Potom už funguje i bez signálu.</p>${phErr?`<p class="hint">Technický důvod: ${esc(phErr)}</p>`:''}<div class="row"><button class="btn pri" id="p-again">Zkusit znovu</button></div></div>`;show('play');return}
 PZ={set,qs:shuf(idx).slice(0,10),i:0,ok:0,miss:[],done:false};phPrefetch();pzQ();show('play')};
 if(phReady())go();else{$('#pl').innerHTML=head('pz')+`<p class="hint" style="margin-top:24px">Načítám fotky z Wikipedie…</p>`;show('play');phLoad().then(go,go)}}
 function pzQ(){const Z=PZ,i=Z.qs[Z.i],[c,n]=SP[i];Z.o=shuf([n,...others(n,SP.filter(r=>r[0]===c).map(r=>r[1]))]);Z.done=false;
