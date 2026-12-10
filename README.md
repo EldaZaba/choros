@@ -4,7 +4,9 @@ Procvičovací aplikace na soutěž Litvínovský choroš (Schola Humanitas): t�
 
 **Otevřít:** https://eldazaba.github.io/choros/
 
-- Trénink sám funguje po prvním otevření i bez signálu.
+- Trénink sám: kvíz, kartičky a taháky s obrázky ke každému tématu.
+- Hry na procvičení: Pexeso, Bleskovka (60 s pravda/lež), Seřaď to (roky, výšky, tvrdost, pH) a Přežití se 3 životy.
+- Po prvním otevření všechno kromě hry s kamarády funguje i bez signálu.
 - Hra s kamarády potřebuje internet. Hostitel založí hru a pošle PIN nebo odkaz, ostatní se připojí na úvodní stránce.
 - Skóre se ukládá jen v prohlížeči daného zařízení.
 

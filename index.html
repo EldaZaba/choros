@@ -131,6 +131,12 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ft{color:var(--mu);font-size:14px;padding-top:16px;padding-bottom:40px}
 </style>
+<section class="wrap gs">
+  <h2>Hry na procvičení</h2>
+  <p class="sub">Krátké hry pro jednoho, klidně ve vlaku. Rekordy se ukládají v tomhle prohlížeči.</p>
+  <div class="gg" id="games"></div>
+</section>
+
 <section class="wrap tp">
   <h2>Trénuj sám</h2>
   <p class="sub">Vyber téma: kvíz na 10 otázek, kartičky na opakování, nebo tahák. Zelený proužek je tvůj nejlepší výsledek.</p>
@@ -269,6 +275,67 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .hint{color:var(--mu);font-size:15px}
 </style>
 <main id="s-game" class="scr" hidden><div class="wrap scr2" id="gm"></div></main>
+
+<style>
+.tile .tic{position:absolute;top:14px;right:14px;width:30px;height:30px;color:var(--och)}
+.tile .tic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile .bs{top:auto;bottom:14px}
+.gs{padding-top:34px}
+.gs h2{font-size:30px;font-weight:850;font-stretch:112%}
+.gs .sub{color:var(--mu);margin:6px 0 16px}
+.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gt{border:0;background:var(--s1);border-radius:16px;padding:12px 14px 16px;text-align:left;display:grid;gap:4px;align-content:start}
+.gt:hover{background:var(--s2)}
+.gt svg{width:100%;height:76px;margin-bottom:6px}
+.gt b{font-size:19px;font-weight:800;line-height:1.2}
+.gt span{font-size:14px;color:var(--mu);line-height:1.35}
+.gt .rk{color:var(--och);font-weight:700;font-size:13px}
+@media(max-width:760px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gart svg{height:96px;width:auto;display:block}
+.ptitle{font-size:clamp(32px,4.4vw,46px);font-weight:900;font-stretch:115%;margin:10px 0 6px}
+.pic{display:flex;justify-content:center;margin:-4px 0 14px}
+.pic svg{height:150px;width:auto}
+.card .pic{margin:0}.card .pic svg{height:130px}
+.pic2{margin:0 0 18px}
+.pic2 img{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.pic2 figcaption{color:var(--mu);font-size:14px;margin-top:6px}
+.pxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.pxg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.pxc{position:relative;border:0;padding:0;background:none;aspect-ratio:3/4;perspective:700px}
+.pxc .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.pxc.up .in{transform:rotateY(180deg)}
+.pxc .fa,.pxc .ba{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;align-content:center;gap:4px;padding:6px;text-align:center}
+.pxc .ba{background:var(--och)}
+.pxc .ba svg{width:44%;height:auto}
+.pxc .fa{background:var(--s2);transform:rotateY(180deg);font-weight:800;font-size:clamp(12.5px,3.1vw,19px);line-height:1.15;overflow:hidden;overflow-wrap:break-word;hyphens:manual}
+.pxc .fa small{font-size:12px;font-weight:600;color:var(--mu);line-height:1.2}
+.pxc .fa svg{height:62%;width:auto;max-width:100%}
+.pxc.ok .fa{background:#1f6b45;box-shadow:inset 0 0 0 3px var(--ok)}
+.pxg.sm .fa{font-size:12.5px;font-weight:700}
+.blc{background:var(--s1);border-radius:22px;padding:clamp(18px,4vw,30px);text-align:center;display:grid;gap:10px;min-height:240px;align-content:center;transition:background .15s}
+.blc.good{background:#1f6b45}.blc.bad{background:#6b2019}
+.blc .qq{color:var(--mu);font-size:17px;line-height:1.35}
+.blc .aa{font-size:clamp(26px,4.6vw,40px);font-weight:900;font-stretch:110%;line-height:1.15}
+.blc .pic{margin:0}.blc .pic svg{height:110px}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tf{border:0;border-radius:14px;min-height:76px;font-size:22px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
+.tf.no{background:var(--oa)}.tf.yes{background:var(--od)}
+.tf svg{width:26px;height:26px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.score{font-size:clamp(44px,9vw,72px);font-weight:900;font-stretch:120%;color:var(--och);line-height:1;text-align:center;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.srl{display:grid;gap:8px}
+.sri{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;border:0;background:var(--s1);border-radius:14px;min-height:60px;padding:8px 14px 8px 8px;text-align:left;font-size:17px;font-weight:700;line-height:1.25}
+.sri .nb{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--s2);color:var(--mu);font-size:20px;font-weight:900}
+.sri.set .nb{background:var(--och);color:#1d1400}
+.sri.good{background:#1f6b45}.sri.bad{background:#5a2018}
+.sri:disabled{cursor:default}
+.sri .vv{color:var(--mu);font-weight:600;font-size:15px;text-align:right}
+.sri.good .vv,.sri.bad .vv{color:var(--ink)}
+@media(max-width:560px){.sri{grid-template-columns:40px minmax(0,1fr);font-size:16px}.sri .nb{width:40px;height:40px}.sri .vv{grid-column:2;text-align:left}}
+.hearts{display:flex;gap:4px}
+.hearts svg{width:26px;height:26px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+</style>
+<main id="s-play" class="scr" hidden><div class="wrap scr2" id="pl"></div></main>
 
 <script>
 {
@@ -454,8 +521,43 @@ Která ochrana přírody je nejpřísnější?|národní park|chráněná krajin
 Doplň řetězec: tráva → zajíc → ?|liška|kopřiva|houba|žížala|`);
 
 /* ---------- pomocníci obrazovek ---------- */
+
+/* ---------- obrázky ---------- */
+const TI={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.6 5.2 5.4 5.2 10.3a5.2 5.2 0 0 1-10.4 0c0-2.5 1.2-4 2.5-5.2.2 2 1 3.1 2.2 3.5C11 8.6 10.7 5.6 12 2.5z"/></svg>',
+mi:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="4" height="10" rx="1" transform="rotate(-25 11 7)"/><path d="M7 14h8M15.5 5.5c3.2 3 3.4 8 .3 11.5M14 17v4M6 21h12"/></svg>',
+ch:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.6 15h8.8"/></svg>',
+po:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg>',
+ze:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 2-3 7 10zM7.4 10.2 9 12l1.6-2.2"/></svg>',
+de:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h3v2h2V8h2v2h2V8h2v2h2V8h3v13zM10 21v-4a2 2 0 0 1 4 0v4"/></svg>',
+ma:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16zM8 16v-4l4 4zM4 8h2M4 12h2"/></svg>',
+ja:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v9H9l-3 3v-3H3zM15 8h6v8h-2v3l-3-3h-4v-3"/></svg>',
+ek:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M6.2 7l1 14h9.6l1-14M10 11v6M14 11v6"/></svg>'};
+let fgid=0;
+const FLC={Li:'#e0245e',Na:'#ffc21a',K:'#c08cff',Ca:'#ff6b2c',Sr:'#ff2a2a',Ba:'#b5e04a',Cu:'#20c9a6'};
+const flame=c=>{const id='flg'+(fgid++);return `<svg viewBox="0 0 100 140" aria-hidden="true"><defs><radialGradient id="${id}" cx=".5" cy=".74" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".22"/></radialGradient></defs><path d="M50 6C58 32 82 46 82 78a32 32 0 0 1-64 0c0-16 9-27 17-37 2 13 7 19 12 21C46 45 41 27 50 6z" fill="url(#${id})"/><path d="M50 68c5 8 10 12 10 19a10 10 0 0 1-20 0c0-7 5-11 10-19z" fill="#9fd3ff" fill-opacity=".5"/><rect x="40" y="110" width="20" height="26" rx="3" fill="#6b7c75"/><rect x="34" y="106" width="32" height="6" rx="2" fill="#8fa39a"/></svg>`};
+const PG=(liq,lines)=>`<svg viewBox="0 0 100 120" aria-hidden="true"><g fill="#5fb3e8" fill-opacity=".75">${liq}</g><g fill="none" stroke="#e9f0ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${lines}</g></svg>`;
+const POMSVG=[
+PG('<path d="M41 64v26a9 9 0 0 0 18 0V64z"/>','<path d="M35 8h30M40 8v82a10 10 0 0 0 20 0V8"/>'),
+PG('<path d="M25 66h50v34a3 3 0 0 1-3 3H28a3 3 0 0 1-3-3z"/>','<path d="M17 15l7 5v80a4 4 0 0 0 4 4h44a4 4 0 0 0 4-4V18"/><path d="M60 40h12M64 52h8M60 64h12M64 76h8M60 88h12" stroke-width="2"/>'),
+PG('<path d="M29 74h42l10 22a4 4 0 0 1-3.6 6H22.6a4 4 0 0 1-3.6-6z"/>','<path d="M38 10h24M42 10v32L17 97a5 5 0 0 0 4.6 7h56.8a5 5 0 0 0 4.6-7L58 42V10"/>'),
+PG('<path d="M41 58q9 5 18 0v40H41z"/>','<path d="M36 6h28M40 6v92M60 6v92M26 98h48v8H26z"/><path d="M52 20h8M55 30h5M52 40h8M55 50h5M52 60h8M55 70h5M52 80h8" stroke-width="2"/>'),
+PG('<circle cx="50" cy="84" r="20"/><rect x="46" y="36" width="8" height="30"/>','<path d="M43 8h14M45 8v53M55 8v53M45 61A23.5 23.5 0 1 0 55 61"/><path d="M40 36h20" stroke-width="2"/>'),
+PG('<path d="M48 70v34l2 7 2-7V70z"/>','<path d="M47 4v30M53 4v30M47 66v38l3 10 3-10V66"/><ellipse cx="50" cy="50" rx="10" ry="16"/><path d="M43 18h14" stroke-width="2"/>'),
+PG('<rect x="47" y="30" width="6" height="58"/>','<path d="M46 4v84M54 4v84M46 88h8v8h-8zM37 92h8M55 92h8M48 96v10l2 7 2-7V96"/><path d="M54 14h6M54 24h4M54 34h6M54 44h4M54 54h6M54 64h4M54 74h6" stroke-width="2"/>'),
+PG('<path d="M28 30h44L54 50h-8z"/>','<path d="M16 18h68L56 58v48H44V58z"/>'),
+PG('<path d="M22 70h56c-3 15-14 24-28 24S25 85 22 70z" fill="#cfd8d3" fill-opacity=".55"/>','<path d="M12 62h76c0 22-17 36-38 36S12 84 12 62zM38 98l-3 8h30l-3-8"/><path d="M56 64 80 16" stroke-width="10"/>'),
+PG('','<path d="M18 104h60v8H18zM30 104V8M26 36h8v8h-8zM34 40h26M60 32v16M60 32h10M60 48h10"/>'),
+PG('<path d="M50 6c7 14 15 20 15 31a15 15 0 0 1-30 0c0-11 8-17 15-31z" fill-opacity=".5"/><path d="M50 22c3 7 7 10 7 16a7 7 0 0 1-14 0c0-6 4-9 7-16z" fill="#bfe3ff"/>','<path d="M44 54v40h12V54zM46 74h8v8h-8zM26 106h48l-8-12H34z"/>'),
+PG('<circle cx="50" cy="94" r="9" fill="#e5483b"/><rect x="47.5" y="40" width="5" height="50" fill="#e5483b"/>','<path d="M44 82.5V12a6 6 0 0 1 12 0v70.5"/><circle cx="50" cy="94" r="13"/><path d="M58 20h7M58 30h4M58 40h7M58 50h4M58 60h7M58 70h4" stroke-width="2"/>')];
+const picHTML=im=>{if(typeof im!=='string')return'';const m=im.match(/^([fp]):(\w{1,3})$/);if(!m)return'';if(m[1]==='f'&&FLC[m[2]])return `<span class="pic">${flame(FLC[m[2]])}</span>`;if(m[1]==='p'&&/^\d+$/.test(m[2])&&POMSVG[+m[2]])return `<span class="pic">${POMSVG[+m[2]]}</span>`;return''};
+const addI=(tp,q,a,w,x,im)=>{const n=Q.length;add(tp,q,a,w,x);if(Q.length>n)Q[n].im=im};
+FL.forEach(r=>{if(FLC[r[0]])addI('pl','Který ion barví plamen takhle?',r[2],others(r[2],FL.map(f=>f[2])),`${r[1]}: ${r[3]}.`,'f:'+r[0])});
+POM.forEach((r,i)=>{if(POMSVG[i])addI('ch','Jak se jmenuje tahle pomůcka?',r[0],others(r[0],POM.map(x=>x[0])),`K čemu slouží: ${r[1]}.`,'p:'+i)});
+const PICS={pl:[['plamen','Plamenová zkouška: tři kroky elektronu',544]],mi:[['mikroskop','Mikroskop: 11 částí a cesta světla',792]],ch:[['ph','pH stupnice a dva indikátory',424],['pomucky','Laboratorní pomůcky, šedá je kapalina',516]],po:[['rozlisovacka','Rozlišovačka: 4 dvojice, které se pletou',968]],ze:[['vysky','Výšky ve stejném měřítku, metry nad mořem',650]],de:[['casova-osa','Časová osa: nahoře tisíc let, dole jedno století',706]],ma:[['schody','Schody převodů: délka, obsah, objem',608]],ja:[['der-die-das','der, die, das: slovíčka podle členu',628]],ek:[['kolobeh','Koloběh látek v přírodě: 4 role',596]]};
+
 let store={best:{},nick:''};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('choros-v1')||'{}'))}catch(e){}
+if(!store.g||typeof store.g!=='object')store.g={};
 const save=()=>{try{localStorage.setItem('choros-v1',JSON.stringify(store))}catch(e){}};
 const show=id=>{$$('.scr').forEach(s=>s.hidden=s.id!=='s-'+id);window.scrollTo(0,0)};
 const lidi=n=>n===1?'1 člověk':n<5?n+' lidé':n+' lidí';
@@ -463,14 +565,14 @@ const lidi=n=>n===1?'1 člověk':n<5?n+' lidé':n+' lidí';
 $('#facts').innerHTML=`<div><b>${T.length}</b><span>témat</span></div><div><b>${Q.length}</b><span>otázek</span></div><div><b>10</b><span>stanovišť na soutěži</span></div>`;
 {let g='';[[40,70,150],[120,56,118],[186,44,86]].forEach(([y,h,w])=>{const cy=y+h/2;g+=`<path d="M110 ${y}A${w} ${h/2} 0 0 1 110 ${y+h}Z" fill="url(#fg)"/>`;for(let k=1;k<4;k++){const rx=w*(1-.24*k),ry=h/2*(1-.22*k);g+=`<path d="M110 ${cy-ry}A${rx} ${ry} 0 0 1 110 ${cy+ry}" fill="none" stroke="#a8601a" stroke-width="2" opacity=".55"/>`}});$('#brk').innerHTML=g}
 
-function topics(){$('#topics').innerHTML=T.map((t,i)=>{const b=store.best[t.id];return `<button class="tile" data-tp="${t.id}"><span class="no">${i+1}</span><b>${t.n}</b><span>${t.s}</span>${b!=null?`<span class="bs">nejlépe ${b} %</span>`:''}<span class="pg"><i style="width:${b||0}%"></i></span></button>`}).join('')+`<button class="tile mix" data-tp="mix"><span class="no">Mix</span><b>Všechno dohromady</b><span>10 otázek napříč tématy</span></button>`}
+function topics(){$('#topics').innerHTML=T.map((t,i)=>{const b=store.best[t.id];return `<button class="tile" data-tp="${t.id}"><span class="no">${i+1}</span><span class="tic">${TI[t.id]||''}</span><b>${t.n}</b><span>${t.s}</span>${b!=null?`<span class="bs">nejlépe ${b} %</span>`:''}<span class="pg"><i style="width:${b||0}%"></i></span></button>`}).join('')+`<button class="tile mix" data-tp="mix"><span class="no">Mix</span><b>Všechno dohromady</b><span>10 otázek napříč tématy</span></button>`}
 topics();
 {const pq=new URLSearchParams(location.search).get('pin');if(pq&&/^\d{4}$/.test(pq)){$('#j-pin').value=pq;$('#j-nick').value=store.nick||'';setTimeout(()=>{$('#f-join').scrollIntoView({block:'center'});$('#j-nick').focus()},300)}}
 let curT=null;
 $('#topics').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const tp=b.dataset.tp;if(tp==='mix')return startQuiz('mix');curT=tp;const t=T.find(x=>x.id===tp);$('#dlg-t').textContent=t.n;$('#dlg-s').textContent=`${Q.filter(q=>q.tp===tp).length} otázek v bance. ${t.s[0].toUpperCase()+t.s.slice(1)}.`;$('#dlg').hidden=false;$('#dlg [data-act=quiz]').focus()});
 $('#dlg').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(e.target.id==='dlg'||a==='close'){$('#dlg').hidden=true;return}if(!a)return;$('#dlg').hidden=true;if(a==='quiz')startQuiz(curT);if(a==='cards')startCards(curT);if(a==='sheet')sheet(curT)});
-document.addEventListener('click',e=>{if(e.target.closest('[data-home]')){leaveGame();topics();show('home')}});
-$('#go-home').addEventListener('click',()=>{leaveGame();topics();show('home')});
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]')){leaveGame();stopPlay();topics();gTiles();show('home')}});
+$('#go-home').addEventListener('click',()=>{leaveGame();stopPlay();topics();gTiles();show('home')});
 
 const optsHTML=(o,dis)=>o.map((t,i)=>`<button class="op c${i}" data-i="${i}"${dis?' disabled':''}>${SH[i]}<span>${esc(t)}</span></button>`).join('');
 const mixPick=(tps,n)=>{const by={};tps.forEach(t=>by[t]=shuf(Q.filter(q=>q.tp===t)));const out=[];let k=0;while(out.length<n&&k<n*20){const q=by[tps[k%tps.length]].pop();if(q)out.push(q);k++}return shuf(out)};
@@ -479,7 +581,7 @@ const mixPick=(tps,n)=>{const by={};tps.forEach(t=>by[t]=shuf(Q.filter(q=>q.tp==
 let S=null;
 function startQuiz(tp){const qs=tp==='mix'?mixPick(T.map(t=>t.id),10):shuf(Q.filter(q=>q.tp===tp)).slice(0,10);S={tp,qs:qs.map(q=>({...q,o:shuf([q.a,...q.w])})),i:0,ok:0,st:0,bst:0,miss:[],done:false};show('quiz');rq()}
 function rq(){const el=$('#qz');if(S.i>=S.qs.length)return rres();const q=S.qs[S.i];S.done=false;
-el.innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><span class="tl">${esc(tn(q.tp))}</span><span class="ct">${S.i+1} / ${S.qs.length}${S.st>1?` · série ${S.st}`:''}</span></div><div class="pbar"><i style="width:${S.i/S.qs.length*100}%"></i></div><h2 class="qt">${esc(q.q)}</h2><div class="ops">${optsHTML(q.o)}</div><p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>Další otázka</button>`;}
+el.innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><span class="tl">${esc(tn(q.tp))}</span><span class="ct">${S.i+1} / ${S.qs.length}${S.st>1?` · série ${S.st}`:''}</span></div><div class="pbar"><i style="width:${S.i/S.qs.length*100}%"></i></div>${picHTML(q.im)}<h2 class="qt">${esc(q.q)}</h2><div class="ops">${optsHTML(q.o)}</div><p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>Další otázka</button>`;}
 function aq(j){if(!S||S.done)return;S.done=true;const q=S.qs[S.i],ok=q.o[j]===q.a;$$('#qz .op').forEach((b,i)=>{b.disabled=true;if(q.o[i]===q.a)b.classList.add('good');else b.classList.add(i===j?'bad':'dim')});
 if(ok){S.ok++;S.st++;S.bst=Math.max(S.bst,S.st)}else{S.st=0;S.miss.push(q)}
 $('#fb').innerHTML=`<b class="${ok?'y':'n'}">${ok?'Správně!':'Vedle.'}</b> ${ok?'':'Správně je: '+esc(q.a)+'. '}${esc(q.x)}`;const n=$('#nx');n.hidden=false;n.textContent=S.i+1<S.qs.length?'Další otázka':'Výsledek';n.focus()}
@@ -492,7 +594,7 @@ $('#qz').addEventListener('click',e=>{const o=e.target.closest('.op');if(o)retur
 let C=null;
 function startCards(tp){C={tp,deck:shuf(Q.filter(q=>q.tp===tp)).slice(0,20),fl:false,known:0};show('cards');rc()}
 function rc(){const el=$('#cd');if(!C.deck.length){el.innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><span class="tl">${esc(tn(C.tp))}</span></div><div class="res"><h2>Hotovo, všech 20 karet umíš.</h2><div class="row"><button class="btn pri" id="c-again">Dalších 20</button><button class="btn" id="c-quiz">Zkusit kvíz</button></div></div>`;return}
-const q=C.deck[0];el.innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><span class="tl">${esc(tn(C.tp))}</span><span class="ct">zbývá ${C.deck.length}</span></div><button class="card" id="flip" aria-live="polite">${C.fl?`<span class="k">Odpověď</span><span class="f" style="font-size:20px;font-weight:600">${esc(q.q)}</span><span class="a">${esc(q.a)}</span>${q.x?`<span class="x">${esc(q.x)}</span>`:''}`:`<span class="k">Klepni a otoč</span><span class="f">${esc(q.q)}</span>`}</button>${C.fl?`<div class="cbtn"><button class="btn" id="c-no">Ještě ne</button><button class="btn pri" id="c-yes">Umím</button></div>`:''}`;(C.fl?$('#c-yes'):$('#flip')).focus()}
+const q=C.deck[0];el.innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><span class="tl">${esc(tn(C.tp))}</span><span class="ct">zbývá ${C.deck.length}</span></div><button class="card" id="flip" aria-live="polite">${C.fl?`<span class="k">Odpověď</span>${picHTML(q.im)}<span class="f" style="font-size:20px;font-weight:600">${esc(q.q)}</span><span class="a">${esc(q.a)}</span>${q.x?`<span class="x">${esc(q.x)}</span>`:''}`:`<span class="k">Klepni a otoč</span>${picHTML(q.im)}<span class="f">${esc(q.q)}</span>`}</button>${C.fl?`<div class="cbtn"><button class="btn" id="c-no">Ještě ne</button><button class="btn pri" id="c-yes">Umím</button></div>`:''}`;(C.fl?$('#c-yes'):$('#flip')).focus()}
 $('#cd').addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='flip'){C.fl=!C.fl;rc()}if(id==='c-yes'){C.deck.shift();C.fl=false;rc()}if(id==='c-no'){C.deck.push(C.deck.shift());C.fl=false;rc()}if(id==='c-again')startCards(C.tp);if(id==='c-quiz')startQuiz(C.tp)});
 
 /* ---------- taháky ---------- */
@@ -508,7 +610,104 @@ de:()=>`<h3>Data</h3>${tbl(['Rok','Co se stalo'],[...DT].sort((a,b)=>a[0]-b[0]))
 ma:()=>`<h3>Převody</h3>${ul(['1 km = 1 000 m; 1 m = 10 dm = 100 cm = 1 000 mm','1 m² = 100 dm² = 10 000 cm²; 1 ha = 10 000 m²; 1 km² = 100 ha','1 m³ = 1 000 l; 1 dm³ = 1 l; 1 cm³ = 1 ml','1 t = 1 000 kg; 1 h = 3 600 s; 1 den = 1 440 min','km/h na m/s: děl 3,6'])}<h3>Vzorce</h3>${ul(['čtverec o = 4a, S = a²; obdélník o = 2(a + b), S = a·b','trojúhelník S = a·v / 2; kruh o = 2πr, S = πr², π ≈ 3,14','krychle V = a³; kvádr V = a·b·c; válec V = πr²·v','Pythagorova věta c² = a² + b² (3-4-5, 6-8-10, 5-12-13)','rychlost v = s / t; hustota ρ = m / V'])}<h3>Číselné řady</h3><p>Nejdřív rozdíly, pak násobení, pak dvě řady prokládané navzájem.</p>`,
 ja:()=>`<h3>Slovíčka</h3>${tbl(['Česky','Anglicky','Německy'],VC)}`,
 ek:()=>`<h3>Kam co patří</h3>${tbl(['Věc','Kam'],OD.map(r=>[r[0],BIN[r[1]]]))}<h3>Ekologie</h3>${ul(['Potravní řetězec: producent (rostlina) → býložravec → masožravec → rozkladači (houby, bakterie).','Fotosyntéza: oxid uhličitý + voda → glukóza + kyslík, potřebuje světlo a chlorofyl.','Skleníkové plyny: oxid uhličitý, methan.','Kyselé deště zničily v 70. a 80. letech lesy v Krušných horách.','Recyklační čísla: 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS.'])}`};
-function sheet(tp){$('#sh').innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><button class="btn pri" id="sh-q" style="margin-left:auto">Zkusit kvíz</button></div><h2>${esc(tn(tp))}</h2><div class="trap"><h3>Pasti</h3>${ul(PAST[tp].map(esc))}</div>${SHEETS[tp]()}`;show('sheet');$('#sh-q').onclick=()=>startQuiz(tp)}
+function sheet(tp){$('#sh').innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><button class="btn pri" id="sh-q" style="margin-left:auto">Zkusit kvíz</button></div><h2>${esc(tn(tp))}</h2>${(PICS[tp]||[]).map(([f,c,h])=>`<figure class="pic2"><img src="img/${f}.webp" alt="${esc(c)}" width="1344" height="${h}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}<div class="trap"><h3>Pasti</h3>${ul(PAST[tp].map(esc))}</div>${SHEETS[tp]()}`;show('sheet');$('#sh-q').onclick=()=>startQuiz(tp)}
+
+/* ---------- hry na procvičení ---------- */
+const tahu=n=>n===1?'tah':n>1&&n<5?'tahy':'tahů';
+const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const HRT=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${f?'#ff5c50':'none'}" stroke="${f?'#ff5c50':'#2b5d4b'}" stroke-width="2"/></svg>`;
+const PXB='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="2" width="9" height="36" rx="2" fill="#5a3f2b"/><path d="M13 7A20 8 0 0 1 13 23Z" fill="#1d1400" fill-opacity=".55"/><path d="M13 22A14 6 0 0 1 13 34Z" fill="#1d1400" fill-opacity=".38"/></svg>';
+const GART={
+px:'<svg viewBox="0 0 120 76" aria-hidden="true"><g transform="rotate(-10 40 40)"><rect x="18" y="10" width="42" height="58" rx="8" fill="#f3b33d"/><rect x="30" y="20" width="6" height="38" rx="2" fill="#5a3f2b"/><path d="M36 24a16 6 0 0 1 0 12z" fill="#1d1400" fill-opacity=".5"/><path d="M36 36a11 4.5 0 0 1 0 9z" fill="#1d1400" fill-opacity=".38"/></g><g transform="rotate(8 82 40)"><rect x="60" y="8" width="42" height="58" rx="8" fill="#f1f3ec"/><text x="81" y="44" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="17" font-weight="800" fill="#0c241d">Na⁺</text></g></svg>',
+bl:'<svg viewBox="0 0 120 76" aria-hidden="true"><circle cx="34" cy="42" r="22" fill="none" stroke="#a7c1b4" stroke-width="5"/><path d="M34 28v14l9 6" fill="none" stroke="#f1f3ec" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 13h12" stroke="#a7c1b4" stroke-width="5" stroke-linecap="round"/><path d="M84 4 62 40h16l-8 32 30-42H82z" fill="#f3b33d"/></svg>',
+sr:'<svg viewBox="0 0 120 76" aria-hidden="true"><rect x="16" y="46" width="22" height="26" rx="4" fill="#2b5d4b"/><rect x="48" y="30" width="22" height="42" rx="4" fill="#2b5d4b"/><rect x="80" y="10" width="22" height="62" rx="4" fill="#f3b33d"/><g font-family="Archivo,system-ui,sans-serif" font-size="16" font-weight="900" text-anchor="middle"><text x="27" y="66" fill="#f1f3ec">1</text><text x="59" y="66" fill="#f1f3ec">2</text><text x="91" y="66" fill="#1d1400">3</text></g></svg>',
+sv:'<svg viewBox="0 0 120 76" aria-hidden="true"><g transform="translate(6 16) scale(1.7)"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff5c50"/></g><g transform="translate(40 16) scale(1.7)"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff5c50"/></g><g transform="translate(74 16) scale(1.7)"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="none" stroke="#2b5d4b" stroke-width="2.4"/></g></svg>'};
+
+const TOPS=[{id:'mix',n:'Všechno'},...T.map(t=>({id:t.id,n:t.n}))];
+const PXS=[{id:'pl',n:'Plameny'},{id:'po',n:'Pomůcky'},{id:'zn',n:'Značky prvků'},{id:'la',n:'Latinské názvy'},{id:'vz',n:'Vzorce'},{id:'hm',n:'Hlavní města'},{id:'en',n:'Angličtina'},{id:'dj',n:'Němčina'},{id:'dt',n:'Data z dějepisu'}];
+const PXD={pl:()=>FL.filter(r=>FLC[r[0]]).map(r=>[esc(r[2]),`${flame(FLC[r[0]])}<small>${esc(r[3])}</small>`]),po:()=>POM.map((r,i)=>[esc(r[0]).replace('Erlenmeyerova','Erlen\u00admeyerova'),POMSVG[i]]).filter(r=>r[1]),zn:()=>EL.map(r=>[esc(r[0]),esc(r[1])]),la:()=>LAT.map(r=>[esc(r[0]),esc(r[1])]),vz:()=>VZ.map(r=>[esc(r[0]),esc(r[1])]),hm:()=>CAP.map(r=>[esc(r[0]),esc(r[1])]),en:()=>VC.map(r=>[esc(r[0]),esc(r[1])]),dj:()=>VC.map(r=>[esc(r[0]),esc(r[2])]),dt:()=>DT.map(r=>[esc(r[0]),esc(r[1])])};
+const yr=s=>parseInt((String(s).match(/\d{3,4}/)||['0'])[0],10);
+const PHL=[['žaludeční šťáva',1.5],['citronová šťáva',2.2],['ocet',2.9],['rajčatová šťáva',4.3],['černá káva',5],['mléko',6.6],['čistá voda',7],['krev',7.4],['mořská voda',8.1],['roztok jedlé sody',8.4],['mýdlová voda',10],['čpavek',11.5],['hydroxid sodný',14]];
+const SRS={dt:{n:'Dějepis',h:'Seřaď od nejstarší události po nejnovější.',it:()=>DT.map(([y,e])=>({t:e,v:yr(y),d:y}))},
+hy:{n:'Výšky hor',h:'Seřaď od nejvyššího místa po nejnižší.',dsc:true,it:()=>[['Sněžka',1603],['Praděd',1491],['Lysá hora',1323],['Klínovec',1244],['Ještěd',1012],['Milešovka',837],['Říp',456],['Hřensko, hladina Labe',115]].map(([t,v])=>({t,v,d:num(v)+' m'}))},
+mo:{n:'Mohsova stupnice',h:'Seřaď od nejměkčího nerostu po nejtvrdší.',it:()=>MOH.map((m,i)=>({t:m,v:i+1,d:'tvrdost '+(i+1)}))},
+ph:{n:'pH látek',h:'Seřaď od nejkyselejší látky po nejzásaditější.',gap:.8,it:()=>PHL.map(([t,v])=>({t,v,d:'pH asi '+num(v)}))}};
+const GMS={px:{n:'Pexeso',t:'Najdi dvojice: ion a barva plamene, pomůcka a název, slovíčka.',s:'Otáčej po dvou kartách a najdi všech 6 dvojic. Čím méně tahů, tím lépe.',l:'Sada',sets:PXS,go:pxStart},
+bl:{n:'Bleskovka',t:'60 sekund. U každého tvrzení: pravda, nebo lež?',s:'Máš 60 sekund. U každého tvrzení rozhodni, jestli je to pravda, nebo lež. Za chybu přijdeš o sérii.',l:'Téma',sets:TOPS,go:blStart},
+sr:{n:'Seřaď to',t:'Roky, výšky hor, tvrdost nerostů a pH ve správném pořadí.',s:'V každém kole dostaneš pět věcí. Klepej na ně ve správném pořadí. Hraje se 5 kol, za každé správné místo je bod.',l:'Co budeš řadit',sets:Object.entries(SRS).map(([id,v])=>({id,n:v.n})),go:srStart},
+sv:{n:'Přežití',t:'Otázky bez konce, dokud neuděláš tři chyby.',s:'Otázky jdou jedna za druhou, dokud neuděláš tři chyby. Kolik jich dáš?',l:'Téma',sets:TOPS,go:svStart}};
+const PL={m:null,set:null};
+let PX=null,BL=null,SR=null,SV=null;
+const rec=(m,set,v,low)=>{const k=m+':'+set,b=store.g[k];const better=b==null||(low?v<b:v>b);if(better){store.g[k]=v;save()}return{first:b==null,nw:better&&b!=null,best:better?v:b}};
+const recTxt=(r,unit)=>r.first?'Tvůj první rekord v téhle sadě.':r.nw?'Nový rekord!':`Rekord: ${r.best}${unit||''}.`;
+const setName=(m,id)=>(GMS[m].sets.find(x=>x.id===id)||{n:''}).n;
+const head=(m,extra)=>`<div class="qh"><button class="back" data-home>Domů</button><span class="tl">${esc(GMS[m].n)} · ${esc(setName(m,PL.set))}</span>${extra||''}</div>`;
+function stopPlay(){if(BL){clearInterval(BL.iv);BL.over=true}PX=BL=SR=SV=null;PL.m=null}
+function gTiles(){const rk=m=>{const v=Object.entries(store.g).filter(([k])=>k.startsWith(m+':')).map(x=>+x[1]).filter(x=>!isNaN(x));if(!v.length)return'';if(m==='px'){const b=Math.min(...v);return `Nejlépe ${b} ${tahu(b)}`}if(m==='sr')return `Nejlépe ${Math.max(...v)}/25`;const mx=Math.max(...v);return mx>0?`Rekord ${mx}`:''};
+$('#games').innerHTML=Object.entries(GMS).map(([m,g])=>`<button class="gt" data-g="${m}">${GART[m]}<b>${g.n}</b><span>${g.t}</span>${rk(m)?`<span class="rk">${rk(m)}</span>`:''}</button>`).join('')}
+gTiles();
+$('#games').addEventListener('click',e=>{const b=e.target.closest('.gt');if(b)gSetup(b.dataset.g)});
+function gSetup(m){stopPlay();PL.m=m;const g=GMS[m];const last=store.g['last-'+m];const sel=g.sets.some(x=>x.id===last)?last:g.sets[0].id;
+$('#pl').innerHTML=`<div class="qh"><button class="back" data-home>Domů</button></div><div class="narrow"><div class="gart">${GART[m]}</div><h2 class="ptitle">${g.n}</h2><p class="mu" style="margin:0 0 20px">${g.s}</p><div class="fld"><span>${g.l}</span><div class="chips" id="p-set">${g.sets.map(x=>`<button class="chip" data-v="${x.id}" aria-pressed="${x.id===sel}">${esc(x.n)}</button>`).join('')}</div></div><button class="btn pri" id="p-go" style="min-height:58px;width:100%;font-size:18px">Hrát</button></div>`;show('play');$('#p-go').focus()}
+$('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+if(b.closest('#p-set')){$$('#p-set .chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));return}
+if(b.id==='p-go'){const v=$('#p-set [aria-pressed=true]').dataset.v;store.g['last-'+PL.m]=v;save();PL.set=v;GMS[PL.m].go(v);return}
+if(b.id==='p-again'){GMS[PL.m].go(PL.set);return}
+if(b.id==='p-other'){gSetup(PL.m);return}
+if(PL.m==='px'&&b.classList.contains('pxc'))return pxFlip(+b.dataset.i);
+if(PL.m==='bl'&&b.dataset.tf)return blAns(b.dataset.tf==='1');
+if(PL.m==='sr'){if(b.classList.contains('sri'))return srTap(+b.dataset.i);if(b.id==='sr-undo')return srUndo();if(b.id==='sr-chk')return srCheck();if(b.id==='sr-nx')return srNext()}
+if(PL.m==='sv'){const o=b.closest('.op');if(o)return svAns(+o.dataset.i);if(b.id==='sv-nx')return svNext()}});
+const endBtns=other=>`<div class="row"><button class="btn pri" id="p-again">Znovu</button><button class="btn" id="p-other">${other}</button></div>`;
+
+/* pexeso */
+function pxStart(set){PL.set=set;const seen=new Set(),pr=[];for(const p of shuf(PXD[set]())){if(seen.has(p[0])||seen.has(p[1]))continue;seen.add(p[0]);seen.add(p[1]);pr.push(p);if(pr.length===6)break}
+PX={set,cards:shuf(pr.flatMap((p,i)=>[{p:i,h:p[0]},{p:i,h:p[1]}])),open:[],ok:new Set(),mv:0,t0:performance.now(),lock:false};
+$('#pl').innerHTML=head('px',`<span class="ct" id="px-ct"></span>`)+`<div class="pxg${set==='dt'?' sm':''}">${PX.cards.map((c,i)=>`<button class="pxc" data-i="${i}" aria-label="Karta ${i+1}"><span class="in"><span class="ba">${PXB}</span><span class="fa">${c.h}</span></span></button>`).join('')}</div><div id="px-end" aria-live="polite"></div>`;pxCt();show('play')}
+function pxCt(){const n=PX.ok.size/2;$('#px-ct').textContent=`${n} / ${PX.cards.length/2} dvojic · ${PX.mv} ${tahu(PX.mv)}`}
+function pxFlip(i){const P=PX;if(!P||P.lock||P.ok.has(i)||P.open.includes(i))return;const bt=$$('#pl .pxc');bt[i].classList.add('up');bt[i].setAttribute('aria-label','Karta '+(i+1)+': '+bt[i].querySelector('.fa').textContent.trim());P.open.push(i);if(P.open.length<2)return;P.mv++;const [a,b]=P.open;
+if(P.cards[a].p===P.cards[b].p){P.ok.add(a);P.ok.add(b);bt[a].classList.add('ok');bt[b].classList.add('ok');P.open=[];pxCt();if(P.ok.size===P.cards.length)pxEnd();return}
+P.lock=true;pxCt();setTimeout(()=>{if(PX!==P)return;[a,b].forEach(k=>{bt[k].classList.remove('up');bt[k].setAttribute('aria-label','Karta '+(k+1))});P.open=[];P.lock=false},950)}
+function pxEnd(){const P=PX,sec=Math.round((performance.now()-P.t0)/1000),r=rec('px',P.set,P.mv,true),np=P.cards.length/2;
+$('#px-end').innerHTML=`<div class="res" style="margin-top:22px"><h2>${P.mv===np?'Bez jediného omylu!':'Všech '+np+' dvojic!'}</h2><p class="mu">${P.mv} ${tahu(P.mv)} za ${sec} s. Nejlepší možný výsledek je ${np} tahů. ${recTxt(r,' '+tahu(r.best))}</p>${endBtns('Jiná sada')}</div>`;$('#px-end').scrollIntoView({block:'nearest',behavior:'smooth'});$('#p-again').focus({preventScroll:true})}
+
+/* bleskovka */
+function blStart(tp){PL.set=tp;if(BL)clearInterval(BL.iv);BL={tp,pool:shuf(tp==='mix'?Q:Q.filter(q=>q.tp===tp)),i:0,sc:0,st:0,bst:0,n:0,miss:[],end:performance.now()+60000,lock:false,over:false};blNext();show('play');BL.iv=setInterval(blTick,200)}
+function blNext(){const B=BL;if(B.i>=B.pool.length){B.pool=shuf(B.pool);B.i=0}const q=B.pool[B.i++],tr=Math.random()<.5;B.cur={q,tr,a:tr?q.a:pick(q.w)};const left=Math.max(0,(B.end-performance.now())/1000);
+$('#pl').innerHTML=head('bl',`<span class="ct">série ${B.st}</span>`)+`<div class="tmr"><div class="tb"><i id="bl-tb" style="width:${left/60*100}%"></i></div><b id="bl-tn">${Math.ceil(left)}</b></div><div class="score" id="bl-sc">${B.sc}</div><div class="blc" id="bl-c" aria-live="polite">${picHTML(q.im)}<div class="qq">${esc(q.q)}</div><div class="aa">${esc(B.cur.a)}</div></div><div class="tfb"><button class="tf no" data-tf="0">${XI} Lež</button><button class="tf yes" data-tf="1">${CK} Pravda</button></div><p class="hint" style="text-align:center;margin-top:12px">Na klávesnici: šipka vlevo je lež, šipka vpravo pravda.</p>`}
+function blAns(v){const B=BL;if(!B||B.lock||B.over)return;const ok=v===B.cur.tr;B.n++;if(ok){B.sc++;B.st++;B.bst=Math.max(B.bst,B.st)}else{B.st=0;B.miss.push(B.cur.q)}
+const c=$('#bl-c');c.classList.add(ok?'good':'bad');$('#bl-sc').textContent=B.sc;if(!ok)c.insertAdjacentHTML('beforeend',`<div>${B.cur.tr?'Tohle byla pravda.':'Správně je: <b>'+esc(B.cur.q.a)+'</b>'}</div>`);
+B.lock=true;setTimeout(()=>{if(BL!==B||B.over)return;B.lock=false;blNext()},ok?280:1300)}
+function blTick(){const B=BL;if(!B||B.over)return;const ms=B.end-performance.now(),tb=$('#bl-tb'),tx=$('#bl-tn');if(tb)tb.style.width=Math.max(0,ms/600)+'%';if(tx)tx.textContent=Math.max(0,Math.ceil(ms/1000));if(ms<=0)blEnd()}
+function blEnd(){const B=BL;clearInterval(B.iv);B.over=true;const r=rec('bl',B.tp,B.sc);const msg=B.sc>=25?'Blesk! Tohle je tempo na Choroš.':B.sc>=15?'Svižné. Dáš ještě jedno kolo?':'Rozjezd. Projdi si chyby a jedem znovu.';
+$('#pl').innerHTML=`<div class="res">${head('bl')}<h2>${msg}</h2><div class="big">${B.sc}</div><p class="mu">${B.n} odpovědí, nejdelší série ${B.bst}. ${recTxt(r)}</p>${endBtns('Jiné téma')}${B.miss.length?`<h3>Na tohle se podívej</h3><ul class="miss">${B.miss.slice(0,10).map(q=>`<li>${esc(q.q)}<br><b>${esc(q.a)}</b></li>`).join('')}</ul>`:''}</div>`;$('#p-again').focus()}
+
+/* seřaď to */
+function srStart(set){PL.set=set;SR={set,r:0,tot:0};srRound();show('play')}
+function srRound(){const D=SRS[SR.set];let it=null;for(let k=0;k<400&&!it;k++){const c=shuf(D.it()).slice(0,5),vs=c.map(x=>x.v).sort((a,b)=>a-b);if(new Set(vs).size<5)continue;if(D.gap&&vs.some((v,i)=>i&&v-vs[i-1]<D.gap))continue;it=c}SR.items=it;SR.pick=[];SR.chk=false;srRender()}
+function srOrder(){const d=SRS[SR.set].dsc,it=SR.items;return [...it.keys()].sort((a,b)=>d?it[b].v-it[a].v:it[a].v-it[b].v)}
+function srRender(){const D=SRS[SR.set],corr=SR.chk?srOrder():null;
+$('#pl').innerHTML=head('sr',`<span class="ct">kolo ${SR.r+1} / 5 · ${SR.tot} b.</span>`)+`<div class="pbar"><i style="width:${SR.r/5*100}%"></i></div><h2 class="qt" style="font-size:clamp(22px,3vw,28px)">${D.h}</h2><div class="srl">${SR.items.map((x,i)=>{const p=SR.pick.indexOf(i);let cls='sri'+(p>=0?' set':''),tail='';if(SR.chk){const cp=corr.indexOf(i);cls+=cp===p?' good':' bad';tail=`<span class="vv">${esc(x.d)}${cp!==p?`, patří na ${cp+1}. místo`:''}</span>`}return `<button class="${cls}" data-i="${i}"${SR.chk?' disabled':''}><span class="nb">${p>=0?p+1:''}</span><span>${esc(x.t)}</span>${tail}</button>`}).join('')}</div><div class="acts">${SR.chk?`<p class="fb" style="margin:0;flex-basis:100%"><b class="${SR.last===5?'y':'n'}">${SR.last===5?'Všech 5 správně!':SR.last+' z 5 na správném místě.'}</b></p><button class="btn pri" id="sr-nx">${SR.r<4?'Další kolo':'Výsledek'}</button>`:`<button class="btn" id="sr-undo"${SR.pick.length?'':' disabled'}>Vrátit</button><button class="btn pri" id="sr-chk"${SR.pick.length===5?'':' disabled'}>Zkontrolovat</button>`}</div>`}
+function srTap(i){if(SR.chk)return;const p=SR.pick.indexOf(i);if(p>=0)SR.pick=SR.pick.slice(0,p);else SR.pick.push(i);if(SR.pick.length===4)SR.pick.push(SR.items.findIndex((_,k)=>!SR.pick.includes(k)));srRender();if(SR.pick.length===5)$('#sr-chk').focus()}
+function srUndo(){SR.pick.pop();if(SR.pick.length===4)SR.pick.pop();srRender()}
+function srCheck(){const c=srOrder();SR.chk=true;SR.last=SR.pick.filter((x,p)=>c[p]===x).length;SR.tot+=SR.last;srRender();$('#sr-nx').focus()}
+function srNext(){SR.r++;if(SR.r<5)return srRound();const r=rec('sr',SR.set,SR.tot);const msg=SR.tot>=23?'Pořádek jako v laborce.':SR.tot>=15?'Dobré, pár věcí se ještě přehazuje.':'Tohle chce ještě projít s tahákem.';
+$('#pl').innerHTML=`<div class="res">${head('sr')}<h2>${msg}</h2><div class="big">${SR.tot}/25</div><p class="mu">${recTxt(r,'/25')}</p>${endBtns('Řadit něco jiného')}</div>`;$('#p-again').focus()}
+
+/* přežití */
+function svStart(tp){PL.set=tp;SV={tp,pool:shuf(tp==='mix'?Q:Q.filter(q=>q.tp===tp)),i:0,lv:3,sc:0,miss:[],done:false};svQ();show('play')}
+const hearts=n=>[0,1,2].map(k=>HRT(k<n)).join('');
+function svQ(){const V=SV;if(V.i>=V.pool.length){V.pool=shuf(V.pool);V.i=0}const q=V.pool[V.i];V.q={...q,o:shuf([q.a,...q.w])};V.done=false;
+$('#pl').innerHTML=head('sv',`<span class="hearts" role="img" aria-label="Zbývající životy: ${V.lv}">${hearts(V.lv)}</span><span class="ct">${V.sc} správně</span>`)+`${picHTML(q.im)}<h2 class="qt">${esc(q.q)}</h2><div class="ops">${optsHTML(V.q.o)}</div><p class="fb" id="sv-fb" aria-live="polite"></p><button class="btn pri" id="sv-nx" hidden>Další otázka</button>`}
+function svAns(j){const V=SV;if(!V||V.done)return;V.done=true;const q=V.q,ok=q.o[j]===q.a;$$('#pl .op').forEach((b,i)=>{b.disabled=true;if(q.o[i]===q.a)b.classList.add('good');else b.classList.add(i===j?'bad':'dim')});if(ok)V.sc++;else{V.lv--;V.miss.push(q)}V.i++;
+$('#sv-fb').innerHTML=`<b class="${ok?'y':'n'}">${ok?'Správně!':V.lv?'Vedle, přicházíš o život.':'Vedle. Došly ti životy.'}</b> ${ok?'':'Správně je: '+esc(q.a)+'. '}${esc(q.x)}`;const h=$('#pl .hearts');h.innerHTML=hearts(V.lv);h.setAttribute('aria-label','Zbývající životy: '+V.lv);$('#pl .ct').textContent=V.sc+' správně';const n=$('#sv-nx');n.hidden=false;n.textContent=V.lv?'Další otázka':'Výsledek';n.focus()}
+function svNext(){if(!SV)return;if(SV.lv)return svQ();const V=SV,r=rec('sv',V.tp,V.sc);const msg=V.sc>=30?'Nezničitelný choroš.':V.sc>=15?'Pořádná výdrž.':'Tři chyby přišly brzy. Zkus to znovu.';
+$('#pl').innerHTML=`<div class="res">${head('sv')}<h2>${msg}</h2><div class="big">${V.sc}</div><p class="mu">${V.sc===1?'1 správná odpověď':V.sc>1&&V.sc<5?V.sc+' správné odpovědi':V.sc+' správných odpovědí'} celkem. ${recTxt(r)}</p>${endBtns('Jiné téma')}<h3>Tyhle tě srazily</h3><ul class="miss">${V.miss.map(q=>`<li>${esc(q.q)}<br><b>${esc(q.a)}</b>${q.x?' <span class="mu">'+esc(q.x)+'</span>':''}</li>`).join('')}</ul></div>`;$('#p-again').focus()}
+
+document.addEventListener('keydown',e=>{if($('#s-play').hidden||(e.target.closest&&e.target.closest('input')))return;
+if(PL.m==='bl'&&BL&&!BL.over){if(e.key==='ArrowLeft'){e.preventDefault();blAns(false)}if(e.key==='ArrowRight'){e.preventDefault();blAns(true)}}
+if(PL.m==='sv'&&SV&&SV.done&&e.key==='Enter'&&document.activeElement?.id!=='sv-nx'){e.preventDefault();svNext()}});
 
 /* ---------- hra pro víc hráčů ---------- */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
@@ -545,7 +744,7 @@ $('#h-n').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('#h-d').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hD=+b.dataset.v;$$('#h-d button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#h-go').addEventListener('click',async()=>{const er=$('#h-err');const nick=$('#h-nick').value.trim().slice(0,16)||'Hostitel';if(!hT.size){er.hidden=false;er.textContent='Vyber aspoň jedno téma.';return}store.nick=nick;save();
 const r=await getRoom(er);if(!r)return;const pin=String(1000+rnd(9000));let nr;try{nr=await r.join('choros-'+pin)}catch(e){er.hidden=false;er.textContent=NOROOM;return}
-leaveGame();G={host:true,pin,r:nr,nick,d:hD,i:-1,ph:'lobby',ans:{},sc:{h:{n:nick,s:0,g:0,st:0,ok:false}},peers:[],qs:mixPick([...hT],hN).map(q=>{const o=shuf([q.a,...q.w]);return{t:q.q,o,k:o.indexOf(q.a),tp:tn(q.tp),x:q.x}})};
+leaveGame();G={host:true,pin,r:nr,nick,d:hD,i:-1,ph:'lobby',ans:{},sc:{h:{n:nick,s:0,g:0,st:0,ok:false}},peers:[],qs:mixPick([...hT],hN).map(q=>{const o=shuf([q.a,...q.w]);return{t:q.q,o,k:o.indexOf(q.a),tp:tn(q.tp),x:q.x,im:q.im||''}})};
 G.un=nr.onPeers(ch=>{if(!G||!G.host)return;G.peers=ch.peers;hostPeers()},()=>{});pushH();show('game');rg()});
 const plist=()=>G.peers.filter(p=>!p.sameTab&&p.presence&&p.presence.r==='p'&&p.presence.pin===G.pin).map(p=>({peer:p.peer,n:String(p.presence.n||'Hráč').slice(0,16),a:p.presence.a}));
 function hostPeers(){const ps=plist();ps.forEach(p=>{const v=G.sc[p.peer];if(v)v.n=p.n;else G.sc[p.peer]={n:p.n,s:0,g:0,st:0,ok:false}});
@@ -554,7 +753,7 @@ if(G.ph==='lobby'){const key=ps.map(p=>p.peer+':'+p.n).join('|');if(key!==G.lk2)
 const allIn=()=>'h' in G.ans&&plist().every(p=>p.peer in G.ans);
 const cnt=()=>`Odpovědělo ${Object.keys(G.ans).length} z ${plist().length+1}`;
 function scArr(){return Object.entries(G.sc).map(([k,v])=>[k,v.n,v.s,v.g,v.ok?1:0]).sort((a,b)=>b[2]-a[2]).slice(0,30)}
-function pushH(){const c=G.qs[G.i];G.r.presence({r:'h',n:G.nick,pin:G.pin,g:{ph:G.ph,i:G.i,n:G.qs.length,d:G.d,q:c&&G.ph!=='lobby'?{t:c.t,o:c.o,tp:c.tp}:null,k:(G.ph==='rev'||G.ph==='end')&&c?c.k:-1,x:G.ph==='rev'&&c?c.x:'',sc:scArr()}}).catch(()=>{})}
+function pushH(){const c=G.qs[G.i];G.r.presence({r:'h',n:G.nick,pin:G.pin,g:{ph:G.ph,i:G.i,n:G.qs.length,d:G.d,q:c&&G.ph!=='lobby'?{t:c.t,o:c.o,tp:c.tp,im:c.im}:null,k:(G.ph==='rev'||G.ph==='end')&&c?c.k:-1,x:G.ph==='rev'&&c?c.x:'',sc:scArr()}}).catch(()=>{})}
 function startQ(){clearTimeout(G.tm);G.i++;if(G.i>=G.qs.length){G.ph='end';pushH();rg();return}G.ph='q';G.ans={};G.t0=performance.now();pushH();rg();G.tm=setTimeout(reveal,G.d*1000+1500)}
 function reveal(){if(!G||G.ph!=='q')return;clearTimeout(G.tm);clearInterval(G.iv);const c=G.qs[G.i],D=G.d*1000;
 for(const [k,v] of Object.entries(G.sc)){const a=G.ans[k];if(a&&a.c===c.k){v.st++;v.g=Math.round(1000*(1-Math.min(a.ms,D)/D/2))+Math.min(v.st-1,5)*50;v.s+=v.g;v.ok=true}else{v.st=0;v.g=0;v.ok=false}}
@@ -572,7 +771,7 @@ const myPeer=()=>(G.peers.find(p=>p.sameTab)||{}).peer;
 function lbHTML(sc,me,n=5){return `<ol class="lb">${sc.slice(0,n).map((r,i)=>`<li class="${r[0]===me?'me':''}"><span class="r">${i+1}.</span><span class="nm">${esc(r[1])}${r[0]===me?' (ty)':''}</span><span class="s">${num(r[2]|0)}</span></li>`).join('')}</ol>`}
 function timer(d,t0,done){clearInterval(G.iv);const tick=()=>{const left=Math.max(0,d-(performance.now()-t0)/1000);const b=$('#g-tb'),n=$('#g-tn');if(!b){clearInterval(G.iv);return}b.style.width=left/d*100+'%';n.textContent=Math.ceil(left);if(left<=0){clearInterval(G.iv);done&&done()}};tick();G.iv=setInterval(tick,200)}
 function rg(){const el=$('#gm');if(!G){show('home');return}
-const host=G.host,s=host?{ph:G.ph,i:G.i,n:G.qs.length,d:G.d,q:G.qs[G.i]&&{t:G.qs[G.i].t,o:G.qs[G.i].o,tp:G.qs[G.i].tp},k:G.qs[G.i]?G.qs[G.i].k:-1,x:G.qs[G.i]?G.qs[G.i].x:'',sc:scArr()}:G.hs;
+const host=G.host,s=host?{ph:G.ph,i:G.i,n:G.qs.length,d:G.d,q:G.qs[G.i]&&{t:G.qs[G.i].t,o:G.qs[G.i].o,tp:G.qs[G.i].tp,im:G.qs[G.i].im},k:G.qs[G.i]?G.qs[G.i].k:-1,x:G.qs[G.i]?G.qs[G.i].x:'',sc:scArr()}:G.hs;
 const me=host?'h':myPeer();
 const head=`<div class="gh"><button class="back" data-home>Odejít</button><span class="tl" style="color:var(--och);font-weight:700">${s&&s.ph!=='lobby'&&s.q?esc(s.q.tp):'Hra s kamarády'}</span><span class="pin">PIN ${esc(G.pin)}</span></div>`;
 if(!s){el.innerHTML=head+(G.had?`<div class="lob"><h2>Hostitel odešel ze hry.</h2><p class="hint">Hra skončila. Můžeš se připojit k jiné.</p></div>`:`<div class="lob"><p class="pk">Hledám hru</p><div class="pn">${esc(G.pin)}</div><p class="hint">Čekám na hostitele. Když se do pár sekund nic nestane, zkontroluj PIN.</p></div>`);return}
@@ -580,7 +779,7 @@ const ph=s.ph,q=s.q&&typeof s.q==='object'?s.q:null,ops=q&&Array.isArray(q.o)?q.
 if(ph==='lobby'){const names=host?[G.nick,...plist().map(p=>p.n)]:G.peers.filter(p=>p.presence&&(p.presence.r==='p'||p.presence.r==='h')&&p.presence.pin===G.pin).map(p=>String(p.presence.n||'Hráč').slice(0,16)+(p.sameTab?' (ty)':''));
 el.innerHTML=head+`<div class="lob"><p class="pk">PIN hry</p><div class="pn">${esc(G.pin)}</div><p class="hint">${host?`Řekni kamarádům PIN, nebo jim pošli odkaz. ${s.n} otázek, ${s.d} s na každou.`:'Jsi ve hře. Čekáme, až hostitel spustí první otázku.'}</p>${host?`<p><button class="btn" id="g-link">Zkopírovat odkaz do hry</button></p>`:''}<div class="pls">${names.map((n,i)=>`<span class="${(host&&i===0)||(!host&&n.endsWith(' (ty)'))?'me':''}">${esc(n)}</span>`).join('')}</div>${host?`<button class="btn pri" id="g-start" style="min-height:58px;font-size:18px;padding:0 34px">Spustit hru (${names.length} ${names.length===1?'hráč':names.length<5?'hráči':'hráčů'})</button>`:''}</div>`;return}
 if(ph==='q'&&q){const mine=host?(G.ans.h?G.ans.h.c:null):G.my;const t0=host?G.t0:G.t0;
-el.innerHTML=head+`<div class="qh"><span class="ct" style="margin-left:0">Otázka ${(s.i|0)+1} / ${s.n|0}</span></div><div class="tmr"><div class="tb"><i id="g-tb"></i></div><b id="g-tn"></b></div><h2 class="qt">${esc(q.t)}</h2><div class="ops">${ops.map((t,i)=>`<button class="op c${i}${mine!=null&&mine!==i?' dim':''}" data-i="${i}"${mine!=null?' disabled':''}>${SH[i]}<span>${esc(t)}</span></button>`).join('')}</div>${mine!=null?`<p class="fb">Odesláno. Čekáme na ostatní.</p>`:''}${host?`<div class="wait"><span id="g-cnt">${cnt()}</span><button class="btn" id="g-rev">Ukázat odpověď</button></div>`:''}`;
+el.innerHTML=head+`<div class="qh"><span class="ct" style="margin-left:0">Otázka ${(s.i|0)+1} / ${s.n|0}</span></div><div class="tmr"><div class="tb"><i id="g-tb"></i></div><b id="g-tn"></b></div>${picHTML(q.im)}<h2 class="qt">${esc(q.t)}</h2><div class="ops">${ops.map((t,i)=>`<button class="op c${i}${mine!=null&&mine!==i?' dim':''}" data-i="${i}"${mine!=null?' disabled':''}>${SH[i]}<span>${esc(t)}</span></button>`).join('')}</div>${mine!=null?`<p class="fb">Odesláno. Čekáme na ostatní.</p>`:''}${host?`<div class="wait"><span id="g-cnt">${cnt()}</span><button class="btn" id="g-rev">Ukázat odpověď</button></div>`:''}`;
 timer(+s.d||20,t0,()=>{if(!host)$$('#gm .op').forEach(b=>b.disabled=true)});return}
 if((ph==='rev'||ph==='end')&&Array.isArray(s.sc)){const sc=s.sc.filter(r=>Array.isArray(r));const mr=sc.find(r=>r[0]===me);const k=s.k|0;
 if(ph==='rev'){const g=mr?mr[3]|0:0,ok=mr?mr[4]===1:false;const last=(s.i|0)+1>=(s.n|0);
