@@ -10,7 +10,7 @@
   "c": "s",
   "n": "jedle bělokorá",
   "latin": "Abies alba",
-  "q": "Abies alba branch cones"
+  "q": "Abies alba needles cones branch"
  },
  {
   "i": 2,
@@ -42,7 +42,7 @@
   "c": "s",
   "n": "buk lesní",
   "latin": "Fagus sylvatica",
-  "q": "Fagus sylvatica leaves"
+  "q": "Fagus sylvatica leaves green spring"
  },
  {
   "i": 7,
@@ -74,7 +74,7 @@
   "c": "s",
   "n": "habr obecný",
   "latin": "Carpinus betulus",
-  "q": "Carpinus betulus leaves"
+  "q": "Carpinus betulus leaves fruits"
  },
  {
   "i": 12,
@@ -136,7 +136,7 @@
   "c": "b",
   "n": "smetánka lékařská",
   "latin": "Taraxacum officinale",
-  "q": "Taraxacum officinale flower"
+  "q": "Taraxacum officinale flower head yellow"
  },
  {
   "i": 22,
@@ -342,7 +342,7 @@
   "c": "z",
   "n": "zmije obecná",
   "latin": "Vipera berus",
-  "q": "Vipera berus portrait"
+  "q": "Vipera berus zigzag"
  },
  {
   "i": 56,
