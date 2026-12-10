@@ -335,6 +335,28 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .hearts svg{width:26px;height:26px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
 </style>
+<style>
+.gg{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.gt.feat{grid-column:1/-1}}
+.pic.ph{flex-direction:column;align-items:center;gap:6px}
+.pic.ph img{height:250px;width:auto;max-width:100%;object-fit:contain;border-radius:14px;background:var(--s1)}
+.pic .cr{font-size:11.5px;line-height:1.3;color:var(--mu);max-width:100%;text-align:center}
+.phl{display:grid;place-items:center;height:220px;width:min(100%,340px);border-radius:14px;background:var(--s1);color:var(--mu);font-size:15px}
+.card .pic.ph img{height:200px}
+.blc .pic.ph img{height:180px}
+.tph{display:block;width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--s2)}
+.sh td:first-child:has(.tph){width:76px}
+.crl{font-size:13px;color:var(--mu);padding-left:18px}
+.crl a{color:var(--mu)}
+.mph{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.pxc .fa:has(.pxi){padding:0}
+.pxc .fa .pxi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
+img.tph{cursor:zoom-in}
+.lbx{width:min(100%,560px);background:var(--s1);border-radius:20px;padding:16px;display:grid;gap:10px}
+.lbx img{width:100%;max-height:68vh;object-fit:contain;border-radius:12px;background:var(--bg)}
+.lbx b{font-size:20px}
+.lbx .cr{font-size:12px;color:var(--mu)}
+</style>
 <main id="s-play" class="scr" hidden><div class="wrap scr2" id="pl"></div></main>
 
 <script>
@@ -549,7 +571,7 @@ PG('<path d="M22 70h56c-3 15-14 24-28 24S25 85 22 70z" fill="#cfd8d3" fill-opaci
 PG('','<path d="M18 104h60v8H18zM30 104V8M26 36h8v8h-8zM34 40h26M60 32v16M60 32h10M60 48h10"/>'),
 PG('<path d="M50 6c7 14 15 20 15 31a15 15 0 0 1-30 0c0-11 8-17 15-31z" fill-opacity=".5"/><path d="M50 22c3 7 7 10 7 16a7 7 0 0 1-14 0c0-6 4-9 7-16z" fill="#bfe3ff"/>','<path d="M44 54v40h12V54zM46 74h8v8h-8zM26 106h48l-8-12H34z"/>'),
 PG('<circle cx="50" cy="94" r="9" fill="#e5483b"/><rect x="47.5" y="40" width="5" height="50" fill="#e5483b"/>','<path d="M44 82.5V12a6 6 0 0 1 12 0v70.5"/><circle cx="50" cy="94" r="13"/><path d="M58 20h7M58 30h4M58 40h7M58 50h4M58 60h7M58 70h4" stroke-width="2"/>')];
-const picHTML=im=>{if(typeof im!=='string')return'';const m=im.match(/^([fp]):(\w{1,3})$/);if(!m)return'';if(m[1]==='f'&&FLC[m[2]])return `<span class="pic">${flame(FLC[m[2]])}</span>`;if(m[1]==='p'&&/^\d+$/.test(m[2])&&POMSVG[+m[2]])return `<span class="pic">${POMSVG[+m[2]]}</span>`;return''};
+const picHTML=im=>{if(typeof im!=='string')return'';const m=im.match(/^([fpw]):(\w{1,3})$/);if(!m)return'';if(m[1]==='w'&&/^\d+$/.test(m[2])&&+m[2]<SP.length)return phFig(+m[2]);if(m[1]==='f'&&FLC[m[2]])return `<span class="pic">${flame(FLC[m[2]])}</span>`;if(m[1]==='p'&&/^\d+$/.test(m[2])&&POMSVG[+m[2]])return `<span class="pic">${POMSVG[+m[2]]}</span>`;return''};
 const addI=(tp,q,a,w,x,im)=>{const n=Q.length;add(tp,q,a,w,x);if(Q.length>n)Q[n].im=im};
 FL.forEach(r=>{if(FLC[r[0]])addI('pl','Který ion barví plamen takhle?',r[2],others(r[2],FL.map(f=>f[2])),`${r[1]}: ${r[3]}.`,'f:'+r[0])});
 POM.forEach((r,i)=>{if(POMSVG[i])addI('ch','Jak se jmenuje tahle pomůcka?',r[0],others(r[0],POM.map(x=>x[0])),`K čemu slouží: ${r[1]}.`,'p:'+i)});
@@ -562,7 +584,8 @@ const save=()=>{try{localStorage.setItem('choros-v1',JSON.stringify(store))}catc
 const show=id=>{$$('.scr').forEach(s=>s.hidden=s.id!=='s-'+id);window.scrollTo(0,0)};
 const lidi=n=>n===1?'1 člověk':n<5?n+' lidé':n+' lidí';
 
-$('#facts').innerHTML=`<div><b>${T.length}</b><span>témat</span></div><div><b>${Q.length}</b><span>otázek</span></div><div><b>10</b><span>stanovišť na soutěži</span></div>`;
+function facts(){$('#facts').innerHTML=`<div><b>${T.length}</b><span>témat</span></div><div><b>${Q.length}</b><span>otázek</span></div><div><b>10</b><span>stanovišť na soutěži</span></div>`}
+facts();
 {let g='';[[40,70,150],[120,56,118],[186,44,86]].forEach(([y,h,w])=>{const cy=y+h/2;g+=`<path d="M110 ${y}A${w} ${h/2} 0 0 1 110 ${y+h}Z" fill="url(#fg)"/>`;for(let k=1;k<4;k++){const rx=w*(1-.24*k),ry=h/2*(1-.22*k);g+=`<path d="M110 ${cy-ry}A${rx} ${ry} 0 0 1 110 ${cy+ry}" fill="none" stroke="#a8601a" stroke-width="2" opacity=".55"/>`}});$('#brk').innerHTML=g}
 
 function topics(){$('#topics').innerHTML=T.map((t,i)=>{const b=store.best[t.id];return `<button class="tile" data-tp="${t.id}"><span class="no">${i+1}</span><span class="tic">${TI[t.id]||''}</span><b>${t.n}</b><span>${t.s}</span>${b!=null?`<span class="bs">nejlépe ${b} %</span>`:''}<span class="pg"><i style="width:${b||0}%"></i></span></button>`}).join('')+`<button class="tile mix" data-tp="mix"><span class="no">Mix</span><b>Všechno dohromady</b><span>10 otázek napříč tématy</span></button>`}
@@ -604,13 +627,70 @@ const SHEETS={
 pl:()=>`<h3>Barvy plamene</h3>${tbl(['Prvek','Ion','Barva plamene','Háček na paměť'],FL.map(r=>[r[1],r[2],r[3],r[4]]))}<h3>Proč plamen mění barvu</h3>${ul(['Teplo dodá elektronům energii.','Elektron přeskočí na vyšší energetickou hladinu: excitace.','Při návratu vyzáří energii jako světlo. Každý prvek má jiné vlnové délky, a tedy jinou barvu.'])}`,
 mi:()=>`<h3>Části mikroskopu</h3>${tbl(['Část','Co dělá'],MP)}<h3>Zvětšení</h3><p>Celkové zvětšení = okulár × objektiv. Okulár 10× s objektivy 4×, 10×, 40× dává 40×, 100×, 400×.</p><h3>Postup</h3>${ul(['Nejmenší objektiv, zapnout světlo.','Preparát na stolek, objekt nad otvor.','Ze strany přiblížit objektiv, nedotknout se.','Do okuláru: hrubým šroubem vzdalovat, jemným doostřit.','Vycentrovat, větší objektiv, už jen jemný šroub.','Na konci nejmenší objektiv, vyndat preparát, vypnout.'])}<h3>Preparáty</h3>${tbl(['Preparát','Jak vypadá'],PR)}`,
 ch:()=>`<h3>36 prvků</h3>${tbl(['Značka','Prvek','Značka','Prvek','Značka','Prvek'],Array.from({length:12},(_,i)=>[...EL[i*3],...EL[i*3+1],...EL[i*3+2]]))}<h3>Latinské značky</h3>${tbl(['Značka','Latinsky'],LAT)}<h3>Vzorce</h3>${tbl(['Vzorec','Název'],VZ)}<h3>pH a indikátory</h3><p>pH 7 je při 25 °C neutrální, méně kyselé, více zásadité. Neutralizace: kyselina + hydroxid → sůl + voda.</p>${tbl(['Indikátor','Kyselé','Neutrální','Zásadité'],IND)}<h3>Pomůcky</h3>${tbl(['Pomůcka','K čemu'],POM)}<h3>Výstražné symboly</h3>${tbl(['Kód','Symbol','Znamená'],GHS)}`,
-po:()=>Object.entries(SPC).map(([c,n])=>`<h3>${n}</h3>${tbl(['Druh','Poznávací znak'],SP.filter(r=>r[0]===c).map(r=>[r[1],r[2]]))}`).join(''),
+po:()=>Object.entries(SPC).map(([c,n])=>`<h3>${n}</h3>${tbl(['Fotka','Druh','Poznávací znak'],SP.map((r,i)=>[r,i]).filter(([r])=>r[0]===c).map(([r,i])=>[phThumb(i),r[1],r[2]]))}`).join('')+phCredits(),
 ze:()=>`<h3>Ústecký kraj a Česko</h3>${ul(['Krajské město Ústí nad Labem, 7 okresů: Děčín, Chomutov, Litoměřice, Louny, Most, Teplice, Ústí nad Labem.','Krušné hory: hranice s Německem, pod nimi Mostecká pánev s hnědým uhlím.','České středohoří: sopečné, nejvyšší Milešovka 837 m, největrnější hora.','Říp 456 m, u Roudnice nad Labem, pověst o praotci Čechovi.','NP České Švýcarsko s Pravčickou bránou, Hřensko je nejnižší místo Česka (asi 115 m).','Sněžka 1 603 m, 14 krajů, nejdelší řeka u nás Vltava 430 km.','Labe do Severního moře, Odra do Baltského, Morava přes Dunaj do Černého.','Národní parky: Krkonošský 1963, Šumava 1991, Podyjí 1991, České Švýcarsko 2000.'])}<h3>Hlavní města</h3>${tbl(['Stát','Hlavní město'],CAP)}<h3>Horniny</h3>${tbl(['Hornina','Skupina'],RK)}<h3>Mohsova stupnice</h3><p>${MOH.map((m,i)=>`${i+1} ${m}`).join(', ')}.</p>`,
 de:()=>`<h3>Data</h3>${tbl(['Rok','Co se stalo'],[...DT].sort((a,b)=>a[0]-b[0]))}<h3>Osobnosti</h3>${tbl(['Kdo','Čím je známý'],OS)}`,
 ma:()=>`<h3>Převody</h3>${ul(['1 km = 1 000 m; 1 m = 10 dm = 100 cm = 1 000 mm','1 m² = 100 dm² = 10 000 cm²; 1 ha = 10 000 m²; 1 km² = 100 ha','1 m³ = 1 000 l; 1 dm³ = 1 l; 1 cm³ = 1 ml','1 t = 1 000 kg; 1 h = 3 600 s; 1 den = 1 440 min','km/h na m/s: děl 3,6'])}<h3>Vzorce</h3>${ul(['čtverec o = 4a, S = a²; obdélník o = 2(a + b), S = a·b','trojúhelník S = a·v / 2; kruh o = 2πr, S = πr², π ≈ 3,14','krychle V = a³; kvádr V = a·b·c; válec V = πr²·v','Pythagorova věta c² = a² + b² (3-4-5, 6-8-10, 5-12-13)','rychlost v = s / t; hustota ρ = m / V'])}<h3>Číselné řady</h3><p>Nejdřív rozdíly, pak násobení, pak dvě řady prokládané navzájem.</p>`,
 ja:()=>`<h3>Slovíčka</h3>${tbl(['Česky','Anglicky','Německy'],VC)}`,
 ek:()=>`<h3>Kam co patří</h3>${tbl(['Věc','Kam'],OD.map(r=>[r[0],BIN[r[1]]]))}<h3>Ekologie</h3>${ul(['Potravní řetězec: producent (rostlina) → býložravec → masožravec → rozkladači (houby, bakterie).','Fotosyntéza: oxid uhličitý + voda → glukóza + kyslík, potřebuje světlo a chlorofyl.','Skleníkové plyny: oxid uhličitý, methan.','Kyselé deště zničily v 70. a 80. letech lesy v Krušných horách.','Recyklační čísla: 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS.'])}`};
-function sheet(tp){$('#sh').innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><button class="btn pri" id="sh-q" style="margin-left:auto">Zkusit kvíz</button></div><h2>${esc(tn(tp))}</h2>${(PICS[tp]||[]).map(([f,c,h])=>`<figure class="pic2"><img src="img/${f}.webp" alt="${esc(c)}" width="1344" height="${h}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}<div class="trap"><h3>Pasti</h3>${ul(PAST[tp].map(esc))}</div>${SHEETS[tp]()}`;show('sheet');$('#sh-q').onclick=()=>startQuiz(tp)}
+function sheet(tp){curSheet=tp;$('#sh').innerHTML=`<div class="qh"><button class="back" data-home>Domů</button><button class="btn pri" id="sh-q" style="margin-left:auto">Zkusit kvíz</button></div><h2>${esc(tn(tp))}</h2>${(PICS[tp]||[]).map(([f,c,h])=>`<figure class="pic2"><img src="img/${f}.webp" alt="${esc(c)}" width="1344" height="${h}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}<div class="trap"><h3>Pasti</h3>${ul(PAST[tp].map(esc))}</div>${SHEETS[tp]()}`;show('sheet');$('#sh-q').onclick=()=>startQuiz(tp)}
+
+/* ---------- fotky k poznávačce: Wikipedie a Wikimedia Commons ---------- */
+const SPLAT={'s:smrk ztepilý':'Picea abies','s:jedle bělokorá':'Abies alba','s:borovice lesní':'Pinus sylvestris','s:modřín opadavý':'Larix decidua','s:tis červený':'Taxus baccata','s:dub letní':'Quercus robur','s:buk lesní':'Fagus sylvatica','s:bříza bělokorá':'Betula pendula','s:javor mléč':'Acer platanoides','s:lípa srdčitá':'Tilia cordata','s:jírovec maďal':'Aesculus hippocastanum','s:habr obecný':'Carpinus betulus','s:olše lepkavá':'Alnus glutinosa','s:jeřáb ptačí':'Sorbus aucuparia',
+'b:podběl lékařský':'Tussilago farfara','b:sasanka hajní':'Anemone nemorosa','b:blatouch bahenní':'Caltha palustris','b:bledule jarní':'Leucojum vernum','b:sněženka podsněžník':'Galanthus nivalis','b:konvalinka vonná':'Convallaria majalis','b:prvosenka jarní':'Primula veris','b:smetánka lékařská':'Taraxacum officinale','b:kopřiva dvoudomá':'Urtica dioica','b:jitrocel kopinatý':'Plantago lanceolata','b:mák vlčí':'Papaver rhoeas','b:chrpa modrá':'Centaurea cyanus','b:kopretina bílá':'Leucanthemum vulgare','b:vlaštovičník větší':'Chelidonium majus',
+'h:hřib smrkový':'Boletus edulis','h:muchomůrka zelená':'Amanita phalloides','h:muchomůrka červená':'Amanita muscaria','h:bedla vysoká':'Macrolepiota procera','h:liška obecná':'Cantharellus cibarius','h:václavka obecná':'Armillaria mellea','h:choroš šupinatý':'Cerioporus squamosus','h:troudnatec kopytovitý':'Fomes fomentarius',
+'z:ježek západní':'Erinaceus europaeus','z:krtek obecný':'Talpa europaea','z:netopýr':'Pipistrellus pipistrellus','z:veverka obecná':'Sciurus vulgaris','z:liška obecná':'Vulpes vulpes','z:jezevec lesní':'Meles meles','z:srnec obecný':'Capreolus capreolus','z:prase divoké':'Sus scrofa','z:zajíc polní':'Lepus europaeus','z:sýkora koňadra':'Parus major','z:kos černý':'Turdus merula','z:červenka obecná':'Erithacus rubecula','z:strakapoud velký':'Dendrocopos major','z:káně lesní':'Buteo buteo','z:poštolka obecná':'Falco tinnunculus','z:sova pálená':'Tyto alba','z:ledňáček říční':'Alcedo atthis','z:vlaštovka obecná':'Hirundo rustica','z:jiřička obecná':'Delichon urbicum','z:zmije obecná':'Vipera berus','z:užovka obojková':'Natrix natrix','z:slepýš křehký':'Anguis fragilis','z:mlok skvrnitý':'Salamandra salamandra','z:ropucha obecná':'Bufo bufo','z:roháč obecný':'Lucanus cervus','z:slunéčko sedmitečné':'Coccinella septempunctata','z:babočka paví oko':'Aglais io','z:křižák obecný':'Araneus diadematus'};
+const SPL=SP.map(r=>SPLAT[r[0]+':'+r[1]]||null);
+const PHK='choros-ph-v1',PHAGE=30*864e5;
+let PH={},phTs=0,phP=null,phQ=false,phPre=false,curSheet=null;
+try{const c=JSON.parse(localStorage.getItem(PHK)||'null');if(c&&c.d&&typeof c.d==='object'){PH=c.d;phTs=+c.ts||0}}catch(e){}
+const phReady=()=>Object.keys(PH).length>=8;
+const phFresh=()=>phReady()&&Date.now()-phTs<PHAGE;
+const phTxt=h=>{const d=new DOMParser().parseFromString(String(h||''),'text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim().slice(0,90)};
+const wapi=(host,params)=>fetch(`https://${host}/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',...params}),{headers:{'Api-User-Agent':'ChorosTrenink/1.0 (https://eldazaba.github.io/choros/)'}}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+function phLoad(){if(phFresh())return Promise.resolve(PH);if(phP)return phP;
+phP=(async()=>{const out={},idx=SPL.map((l,i)=>l?i:-1).filter(i=>i>=0);
+for(let s0=0;s0<idx.length;s0+=40){const part=idx.slice(s0,s0+40),j=await wapi('en.wikipedia.org',{prop:'pageimages',piprop:'thumbnail|name',pithumbsize:'500',redirects:'1',titles:part.map(i=>SPL[i]).join('|')}),q=j.query||{},nm={},rd={},pg={};
+(q.normalized||[]).forEach(x=>nm[x.from]=x.to);(q.redirects||[]).forEach(x=>rd[x.from]=x.to);(q.pages||[]).forEach(p=>pg[p.title]=p);
+part.forEach(i=>{let t=nm[SPL[i]]||SPL[i];t=rd[t]||t;const p=pg[t],u=p&&p.thumbnail&&p.thumbnail.source;if(p&&typeof p.pageimage==='string'&&typeof u==='string'&&/^https:\/\/upload\.wikimedia\.org\//.test(u))out[i]={u,f:p.pageimage,a:'',l:'',c:0}})}
+const files=[...new Set(Object.values(out).map(o=>o.f))];
+for(let s0=0;s0<files.length;s0+=40){try{const j=await wapi('commons.wikimedia.org',{prop:'imageinfo',iiprop:'extmetadata',iiextmetadatafilter:'Artist|LicenseShortName',titles:files.slice(s0,s0+40).map(f=>'File:'+f).join('|')}),meta={};
+((j.query||{}).pages||[]).forEach(p=>{const m=p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].extmetadata;if(m)meta[p.title.replace(/ /g,'_')]={a:phTxt(m.Artist&&m.Artist.value),l:phTxt(m.LicenseShortName&&m.LicenseShortName.value)}});
+Object.values(out).forEach(o=>{const m=meta['File:'+o.f.replace(/ /g,'_')];if(m){o.a=m.a;o.l=m.l;o.c=1}})}catch(e){}}
+if(Object.keys(out).length>=8){PH=out;phTs=Date.now();try{localStorage.setItem(PHK,JSON.stringify({ts:phTs,d:out}))}catch(e){}}
+phP=null;phApply();if(!phReady())throw new Error('nic');return PH})().catch(e=>{phP=null;$$('[data-phi] .phl').forEach(x=>x.textContent='Fotka potřebuje internet.');throw e});
+return phP}
+const phLink=o=>(o.c?'https://commons.wikimedia.org/wiki/File:':'https://en.wikipedia.org/wiki/File:')+encodeURIComponent(o.f);
+const phCred=o=>`Foto: ${esc(o.a||'Wikimedia Commons')}${o.l?', '+esc(o.l):''}`;
+function phFig(i){const o=PH[i];if(!o){phLoad().catch(()=>{});return `<span class="pic ph" data-phi="${i}"><span class="phl">Načítám fotku…</span></span>`}return `<span class="pic ph"><img src="${esc(o.u)}" alt="Fotka k poznávačce" decoding="async"><span class="cr">${phCred(o)}</span></span>`}
+function phThumb(i){const o=PH[i];return o?`<img class="tph" src="${esc(o.u)}" alt="${esc(SP[i][1])}, zvětšit" data-i="${i}" loading="lazy" role="button" tabindex="0">`:`<span class="tph" data-pht="${i}"></span>`}
+function phPrefetch(){if(phPre||!phReady())return;phPre=true;Object.values(PH).forEach((o,k)=>setTimeout(()=>{const im=new Image();im.src=o.u},k*60))}
+function phQs(){if(phQ||!phReady())return;phQ=true;SP.forEach(([c,n,f],i)=>{if(PH[i])addI('po','Co je na fotce?',n,others(n,SP.filter(r=>r[0]===c).map(r=>r[1])),f[0].toUpperCase()+f.slice(1)+'.','w:'+i)});facts()}
+function phApply(){phQs();$$('[data-phi]').forEach(el=>{const i=+el.dataset.phi;if(PH[i])el.outerHTML=phFig(i)});$$('[data-pht]').forEach(el=>{const i=+el.dataset.pht;if(PH[i])el.outerHTML=phThumb(i)});if(curSheet==='po'&&!$('#s-sheet').hidden){const y=scrollY;sheet('po');scrollTo(0,y)}gTiles()}
+function phCredits(){const k=Object.keys(PH);if(!k.length)return `<h3>Fotky</h3><p class="mu">Fotky k poznávačce se načtou z Wikipedie, až budeš online. Potom fungují i bez signálu.</p>`;
+return `<h3>Zdroje fotek</h3><p class="mu" style="margin-top:0">Fotky jsou z Wikimedia Commons pod svobodnými licencemi. Klepnutím otevřeš stránku fotky s autorem a licencí.</p><ul class="crl">${SP.map((r,i)=>PH[i]?`<li>${esc(r[1])}: <a href="${phLink(PH[i])}" target="_blank" rel="noopener">${phCred(PH[i])}</a></li>`:'').join('')}</ul>`}
+if(phReady())phQs();
+if(navigator.onLine&&!phFresh())setTimeout(()=>phLoad().catch(()=>{}),800);
+window.addEventListener('online',()=>{if(!phFresh())phLoad().catch(()=>{})});
+
+document.body.insertAdjacentHTML('beforeend','<div class="ov" id="lb" hidden><div class="lbx" role="dialog" aria-modal="true" aria-label="Fotka"><img alt=""><b></b><span class="mu"></span><span class="cr"></span><button class="btn" id="lb-x">Zavřít</button></div></div>');
+const lbOpen=i=>{const o=PH[i];if(!o)return;const L=$('#lb');L.querySelector('img').src=o.u;L.querySelector('img').alt=SP[i][1];L.querySelector('b').textContent=SP[i][1];L.querySelector('.mu').textContent=SP[i][2];L.querySelector('.cr').innerHTML=`<a href="${phLink(o)}" target="_blank" rel="noopener" style="color:inherit">${phCred(o)}</a>`;L.hidden=false;$('#lb-x').focus()};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('img.tph[data-i]');if(t){lbOpen(+t.dataset.i);return}if(e.target.id==='lb'||e.target.id==='lb-x')$('#lb').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden){$('#lb').hidden=true;return}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('img.tph[data-i]')){e.preventDefault();lbOpen(+e.target.dataset.i)}});
+/* poznávačka s fotkami */
+let PZ=null;
+const PZS=[{id:'b',n:'Kytky'},{id:'s',n:'Stromy'},{id:'h',n:'Houby'},{id:'z',n:'Zvířata'},{id:'all',n:'Všechno'}];
+function pzStart(set){PL.set=set;const go=()=>{const idx=SP.map((r,i)=>i).filter(i=>PH[i]&&(set==='all'||SP[i][0]===set));
+if(idx.length<4){$('#pl').innerHTML=head('pz')+`<div class="res"><h2>Fotky se nenačetly.</h2><p class="mu">Poznávačka potřebuje poprvé internet, aby si stáhla fotky. Potom už funguje i bez signálu.</p><div class="row"><button class="btn pri" id="p-again">Zkusit znovu</button></div></div>`;show('play');return}
+PZ={set,qs:shuf(idx).slice(0,10),i:0,ok:0,miss:[],done:false};phPrefetch();pzQ();show('play')};
+if(phReady())go();else{$('#pl').innerHTML=head('pz')+`<p class="hint" style="margin-top:24px">Načítám fotky z Wikipedie…</p>`;show('play');phLoad().then(go,go)}}
+function pzQ(){const Z=PZ,i=Z.qs[Z.i],[c,n]=SP[i];Z.o=shuf([n,...others(n,SP.filter(r=>r[0]===c).map(r=>r[1]))]);Z.done=false;
+$('#pl').innerHTML=head('pz',`<span class="ct">${Z.i+1} / ${Z.qs.length}</span>`)+`<div class="pbar"><i style="width:${Z.i/Z.qs.length*100}%"></i></div>${phFig(i)}<h2 class="qt">${Z.set==='all'?'Co je na fotce?':{b:'Jaká je to kytka?',s:'Jaký je to strom?',h:'Jaká je to houba?',z:'Jaké je to zvíře?'}[Z.set]}</h2><div class="ops">${optsHTML(Z.o)}</div><p class="fb" id="pz-fb" aria-live="polite"></p><button class="btn pri" id="pz-nx" hidden>Další fotka</button>`}
+function pzAns(j){const Z=PZ;if(!Z||Z.done)return;Z.done=true;const i=Z.qs[Z.i],[c,n,f]=SP[i],ok=Z.o[j]===n;$$('#pl .op').forEach((b,k)=>{b.disabled=true;if(Z.o[k]===n)b.classList.add('good');else b.classList.add(k===j?'bad':'dim')});if(ok)Z.ok++;else Z.miss.push(i);
+$('#pz-fb').innerHTML=`<b class="${ok?'y':'n'}">${ok?'Správně!':'Vedle.'}</b> ${ok?'':'Je to '+esc(n)+'. '}Poznáš podle toho, že: ${esc(f)}.`;const b=$('#pz-nx');b.hidden=false;b.textContent=Z.i+1<Z.qs.length?'Další fotka':'Výsledek';b.focus()}
+function pzNext(){const Z=PZ;if(!Z)return;Z.i++;if(Z.i<Z.qs.length)return pzQ();const r=rec('pz',Z.set,Z.ok),p=Z.ok/Z.qs.length;
+const msg=p===1?'Botanik i zoolog v jednom.':p>=.7?'Na poznávačku jsi připravený.':p>=.4?'Půlka sedí. Projdi si poznávací znaky.':'Tohle chce tahák s fotkami.';
+$('#pl').innerHTML=`<div class="res">${head('pz')}<h2>${msg}</h2><div class="big">${Z.ok}/${Z.qs.length}</div><p class="mu">${recTxt(r,'/'+Z.qs.length)}</p>${endBtns('Jiná sada')}${Z.miss.length?`<h3>Tyhle si zopakuj</h3><ul class="miss">${Z.miss.map(i=>`<li class="mph">${phThumb(i)}<span><b>${esc(SP[i][1])}</b><br><span class="mu">${esc(SP[i][2])}</span></span></li>`).join('')}</ul>`:''}</div>`;$('#p-again').focus()}
 
 /* ---------- hry na procvičení ---------- */
 const tahu=n=>n===1?'tah':n>1&&n<5?'tahy':'tahů';
@@ -619,21 +699,23 @@ const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.
 const HRT=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${f?'#ff5c50':'none'}" stroke="${f?'#ff5c50':'#2b5d4b'}" stroke-width="2"/></svg>`;
 const PXB='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="2" width="9" height="36" rx="2" fill="#5a3f2b"/><path d="M13 7A20 8 0 0 1 13 23Z" fill="#1d1400" fill-opacity=".55"/><path d="M13 22A14 6 0 0 1 13 34Z" fill="#1d1400" fill-opacity=".38"/></svg>';
 const GART={
+pz:'<svg viewBox="0 0 120 76" aria-hidden="true"><path d="M10 50a21 15 0 0 1 42 0z" fill="#e5483b"/><circle cx="22" cy="43" r="3" fill="#f1f3ec"/><circle cx="33" cy="39" r="3.4" fill="#f1f3ec"/><circle cx="43" cy="45" r="2.6" fill="#f1f3ec"/><rect x="25" y="50" width="12" height="20" rx="4" fill="#f1f3ec"/><circle cx="76" cy="32" r="23" fill="#123428" stroke="#f1f3ec" stroke-width="5"/><path d="M64 44c0-13 9-22 25-22 0 15-9 23-25 23zM64 46l14-14" fill="#35c675" stroke="#123428" stroke-width="1.5"/><path d="M93 49l17 17" stroke="#f3b33d" stroke-width="9" stroke-linecap="round"/></svg>',
 px:'<svg viewBox="0 0 120 76" aria-hidden="true"><g transform="rotate(-10 40 40)"><rect x="18" y="10" width="42" height="58" rx="8" fill="#f3b33d"/><rect x="30" y="20" width="6" height="38" rx="2" fill="#5a3f2b"/><path d="M36 24a16 6 0 0 1 0 12z" fill="#1d1400" fill-opacity=".5"/><path d="M36 36a11 4.5 0 0 1 0 9z" fill="#1d1400" fill-opacity=".38"/></g><g transform="rotate(8 82 40)"><rect x="60" y="8" width="42" height="58" rx="8" fill="#f1f3ec"/><text x="81" y="44" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="17" font-weight="800" fill="#0c241d">Na⁺</text></g></svg>',
 bl:'<svg viewBox="0 0 120 76" aria-hidden="true"><circle cx="34" cy="42" r="22" fill="none" stroke="#a7c1b4" stroke-width="5"/><path d="M34 28v14l9 6" fill="none" stroke="#f1f3ec" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 13h12" stroke="#a7c1b4" stroke-width="5" stroke-linecap="round"/><path d="M84 4 62 40h16l-8 32 30-42H82z" fill="#f3b33d"/></svg>',
 sr:'<svg viewBox="0 0 120 76" aria-hidden="true"><rect x="16" y="46" width="22" height="26" rx="4" fill="#2b5d4b"/><rect x="48" y="30" width="22" height="42" rx="4" fill="#2b5d4b"/><rect x="80" y="10" width="22" height="62" rx="4" fill="#f3b33d"/><g font-family="Archivo,system-ui,sans-serif" font-size="16" font-weight="900" text-anchor="middle"><text x="27" y="66" fill="#f1f3ec">1</text><text x="59" y="66" fill="#f1f3ec">2</text><text x="91" y="66" fill="#1d1400">3</text></g></svg>',
 sv:'<svg viewBox="0 0 120 76" aria-hidden="true"><g transform="translate(6 16) scale(1.7)"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff5c50"/></g><g transform="translate(40 16) scale(1.7)"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff5c50"/></g><g transform="translate(74 16) scale(1.7)"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="none" stroke="#2b5d4b" stroke-width="2.4"/></g></svg>'};
 
 const TOPS=[{id:'mix',n:'Všechno'},...T.map(t=>({id:t.id,n:t.n}))];
-const PXS=[{id:'pl',n:'Plameny'},{id:'po',n:'Pomůcky'},{id:'zn',n:'Značky prvků'},{id:'la',n:'Latinské názvy'},{id:'vz',n:'Vzorce'},{id:'hm',n:'Hlavní města'},{id:'en',n:'Angličtina'},{id:'dj',n:'Němčina'},{id:'dt',n:'Data z dějepisu'}];
-const PXD={pl:()=>FL.filter(r=>FLC[r[0]]).map(r=>[esc(r[2]),`${flame(FLC[r[0]])}<small>${esc(r[3])}</small>`]),po:()=>POM.map((r,i)=>[esc(r[0]).replace('Erlenmeyerova','Erlen\u00admeyerova'),POMSVG[i]]).filter(r=>r[1]),zn:()=>EL.map(r=>[esc(r[0]),esc(r[1])]),la:()=>LAT.map(r=>[esc(r[0]),esc(r[1])]),vz:()=>VZ.map(r=>[esc(r[0]),esc(r[1])]),hm:()=>CAP.map(r=>[esc(r[0]),esc(r[1])]),en:()=>VC.map(r=>[esc(r[0]),esc(r[1])]),dj:()=>VC.map(r=>[esc(r[0]),esc(r[2])]),dt:()=>DT.map(r=>[esc(r[0]),esc(r[1])])};
+const PXS=[{id:'pl',n:'Plameny'},{id:'po',n:'Pomůcky'},{id:'zn',n:'Značky prvků'},{id:'la',n:'Latinské názvy'},{id:'vz',n:'Vzorce'},{id:'hm',n:'Hlavní města'},{id:'en',n:'Angličtina'},{id:'dj',n:'Němčina'},{id:'dt',n:'Data z dějepisu'},{id:'kv',n:'Kytky na fotkách'},{id:'zv',n:'Zvířata na fotkách'}];
+const PXD={pl:()=>FL.filter(r=>FLC[r[0]]).map(r=>[esc(r[2]),`${flame(FLC[r[0]])}<small>${esc(r[3])}</small>`]),po:()=>POM.map((r,i)=>[esc(r[0]).replace('Erlenmeyerova','Erlen\u00admeyerova'),POMSVG[i]]).filter(r=>r[1]),zn:()=>EL.map(r=>[esc(r[0]),esc(r[1])]),la:()=>LAT.map(r=>[esc(r[0]),esc(r[1])]),vz:()=>VZ.map(r=>[esc(r[0]),esc(r[1])]),hm:()=>CAP.map(r=>[esc(r[0]),esc(r[1])]),en:()=>VC.map(r=>[esc(r[0]),esc(r[1])]),dj:()=>VC.map(r=>[esc(r[0]),esc(r[2])]),dt:()=>DT.map(r=>[esc(r[0]),esc(r[1])]),kv:()=>pxPh('b'),zv:()=>pxPh('z')};
+const pxPh=c=>SP.map((r,i)=>[r,i]).filter(([r,i])=>r[0]===c&&PH[i]).map(([r,i])=>[esc(r[1]),`<img class="pxi" src="${esc(PH[i].u)}" alt="">`]);
 const yr=s=>parseInt((String(s).match(/\d{3,4}/)||['0'])[0],10);
 const PHL=[['žaludeční šťáva',1.5],['citronová šťáva',2.2],['ocet',2.9],['rajčatová šťáva',4.3],['černá káva',5],['mléko',6.6],['čistá voda',7],['krev',7.4],['mořská voda',8.1],['roztok jedlé sody',8.4],['mýdlová voda',10],['čpavek',11.5],['hydroxid sodný',14]];
 const SRS={dt:{n:'Dějepis',h:'Seřaď od nejstarší události po nejnovější.',it:()=>DT.map(([y,e])=>({t:e,v:yr(y),d:y}))},
 hy:{n:'Výšky hor',h:'Seřaď od nejvyššího místa po nejnižší.',dsc:true,it:()=>[['Sněžka',1603],['Praděd',1491],['Lysá hora',1323],['Klínovec',1244],['Ještěd',1012],['Milešovka',837],['Říp',456],['Hřensko, hladina Labe',115]].map(([t,v])=>({t,v,d:num(v)+' m'}))},
 mo:{n:'Mohsova stupnice',h:'Seřaď od nejměkčího nerostu po nejtvrdší.',it:()=>MOH.map((m,i)=>({t:m,v:i+1,d:'tvrdost '+(i+1)}))},
 ph:{n:'pH látek',h:'Seřaď od nejkyselejší látky po nejzásaditější.',gap:.8,it:()=>PHL.map(([t,v])=>({t,v,d:'pH asi '+num(v)}))}};
-const GMS={px:{n:'Pexeso',t:'Najdi dvojice: ion a barva plamene, pomůcka a název, slovíčka.',s:'Otáčej po dvou kartách a najdi všech 6 dvojic. Čím méně tahů, tím lépe.',l:'Sada',sets:PXS,go:pxStart},
+const GMS={pz:{n:'Poznávačka',t:'Fotky kytek, stromů, hub a zvířat. Poznáš, co to je?',s:'Uvidíš fotku a vybereš správný název. Hraje se 10 fotek a po každé odpovědi uvidíš poznávací znak. Fotky se poprvé stáhnou z Wikipedie, pak fungují i bez signálu.',l:'Co budeš poznávat',sets:PZS,go:pzStart},px:{n:'Pexeso',t:'Najdi dvojice: ion a barva plamene, pomůcka a název, slovíčka.',s:'Otáčej po dvou kartách a najdi všech 6 dvojic. Čím méně tahů, tím lépe.',l:'Sada',sets:PXS,go:pxStart},
 bl:{n:'Bleskovka',t:'60 sekund. U každého tvrzení: pravda, nebo lež?',s:'Máš 60 sekund. U každého tvrzení rozhodni, jestli je to pravda, nebo lež. Za chybu přijdeš o sérii.',l:'Téma',sets:TOPS,go:blStart},
 sr:{n:'Seřaď to',t:'Roky, výšky hor, tvrdost nerostů a pH ve správném pořadí.',s:'V každém kole dostaneš pět věcí. Klepej na ně ve správném pořadí. Hraje se 5 kol, za každé správné místo je bod.',l:'Co budeš řadit',sets:Object.entries(SRS).map(([id,v])=>({id,n:v.n})),go:srStart},
 sv:{n:'Přežití',t:'Otázky bez konce, dokud neuděláš tři chyby.',s:'Otázky jdou jedna za druhou, dokud neuděláš tři chyby. Kolik jich dáš?',l:'Téma',sets:TOPS,go:svStart}};
@@ -643,9 +725,9 @@ const rec=(m,set,v,low)=>{const k=m+':'+set,b=store.g[k];const better=b==null||(
 const recTxt=(r,unit)=>r.first?'Tvůj první rekord v téhle sadě.':r.nw?'Nový rekord!':`Rekord: ${r.best}${unit||''}.`;
 const setName=(m,id)=>(GMS[m].sets.find(x=>x.id===id)||{n:''}).n;
 const head=(m,extra)=>`<div class="qh"><button class="back" data-home>Domů</button><span class="tl">${esc(GMS[m].n)} · ${esc(setName(m,PL.set))}</span>${extra||''}</div>`;
-function stopPlay(){if(BL){clearInterval(BL.iv);BL.over=true}PX=BL=SR=SV=null;PL.m=null}
-function gTiles(){const rk=m=>{const v=Object.entries(store.g).filter(([k])=>k.startsWith(m+':')).map(x=>+x[1]).filter(x=>!isNaN(x));if(!v.length)return'';if(m==='px'){const b=Math.min(...v);return `Nejlépe ${b} ${tahu(b)}`}if(m==='sr')return `Nejlépe ${Math.max(...v)}/25`;const mx=Math.max(...v);return mx>0?`Rekord ${mx}`:''};
-$('#games').innerHTML=Object.entries(GMS).map(([m,g])=>`<button class="gt" data-g="${m}">${GART[m]}<b>${g.n}</b><span>${g.t}</span>${rk(m)?`<span class="rk">${rk(m)}</span>`:''}</button>`).join('')}
+function stopPlay(){if(BL){clearInterval(BL.iv);BL.over=true}PX=BL=SR=SV=PZ=null;PL.m=null}
+function gTiles(){const rk=m=>{const v=Object.entries(store.g).filter(([k])=>k.startsWith(m+':')).map(x=>+x[1]).filter(x=>!isNaN(x));if(!v.length)return'';if(m==='px'){const b=Math.min(...v);return `Nejlépe ${b} ${tahu(b)}`}if(m==='sr')return `Nejlépe ${Math.max(...v)}/25`;if(m==='pz')return `Nejlépe ${Math.max(...v)}/10`;const mx=Math.max(...v);return mx>0?`Rekord ${mx}`:''};
+$('#games').innerHTML=Object.entries(GMS).map(([m,g])=>`<button class="gt${m==='pz'?' feat':''}" data-g="${m}">${GART[m]}<b>${g.n}</b><span>${g.t}</span>${rk(m)?`<span class="rk">${rk(m)}</span>`:''}</button>`).join('')}
 gTiles();
 $('#games').addEventListener('click',e=>{const b=e.target.closest('.gt');if(b)gSetup(b.dataset.g)});
 function gSetup(m){stopPlay();PL.m=m;const g=GMS[m];const last=store.g['last-'+m];const sel=g.sets.some(x=>x.id===last)?last:g.sets[0].id;
@@ -658,11 +740,12 @@ if(b.id==='p-other'){gSetup(PL.m);return}
 if(PL.m==='px'&&b.classList.contains('pxc'))return pxFlip(+b.dataset.i);
 if(PL.m==='bl'&&b.dataset.tf)return blAns(b.dataset.tf==='1');
 if(PL.m==='sr'){if(b.classList.contains('sri'))return srTap(+b.dataset.i);if(b.id==='sr-undo')return srUndo();if(b.id==='sr-chk')return srCheck();if(b.id==='sr-nx')return srNext()}
-if(PL.m==='sv'){const o=b.closest('.op');if(o)return svAns(+o.dataset.i);if(b.id==='sv-nx')return svNext()}});
+if(PL.m==='sv'){const o=b.closest('.op');if(o)return svAns(+o.dataset.i);if(b.id==='sv-nx')return svNext()}
+if(PL.m==='pz'){const o=b.closest('.op');if(o)return pzAns(+o.dataset.i);if(b.id==='pz-nx')return pzNext()}});
 const endBtns=other=>`<div class="row"><button class="btn pri" id="p-again">Znovu</button><button class="btn" id="p-other">${other}</button></div>`;
 
 /* pexeso */
-function pxStart(set){PL.set=set;const seen=new Set(),pr=[];for(const p of shuf(PXD[set]())){if(seen.has(p[0])||seen.has(p[1]))continue;seen.add(p[0]);seen.add(p[1]);pr.push(p);if(pr.length===6)break}
+function pxStart(set){PL.set=set;if((set==='kv'||set==='zv')&&!phReady()){$('#pl').innerHTML=head('px')+`<p class="hint" style="margin-top:24px">Načítám fotky z Wikipedie…</p>`;show('play');phLoad().then(()=>pxStart(set),()=>{$('#pl').innerHTML=head('px')+`<div class="res"><h2>Fotky se nenačetly.</h2><p class="mu">Sady s fotkami potřebují poprvé internet. Potom fungují i bez signálu.</p></div>`});return}if(set==='kv'||set==='zv')phPrefetch();const seen=new Set(),pr=[];for(const p of shuf(PXD[set]())){if(seen.has(p[0])||seen.has(p[1]))continue;seen.add(p[0]);seen.add(p[1]);pr.push(p);if(pr.length===6)break}
 PX={set,cards:shuf(pr.flatMap((p,i)=>[{p:i,h:p[0]},{p:i,h:p[1]}])),open:[],ok:new Set(),mv:0,t0:performance.now(),lock:false};
 $('#pl').innerHTML=head('px',`<span class="ct" id="px-ct"></span>`)+`<div class="pxg${set==='dt'?' sm':''}">${PX.cards.map((c,i)=>`<button class="pxc" data-i="${i}" aria-label="Karta ${i+1}"><span class="in"><span class="ba">${PXB}</span><span class="fa">${c.h}</span></span></button>`).join('')}</div><div id="px-end" aria-live="polite"></div>`;pxCt();show('play')}
 function pxCt(){const n=PX.ok.size/2;$('#px-ct').textContent=`${n} / ${PX.cards.length/2} dvojic · ${PX.mv} ${tahu(PX.mv)}`}
@@ -707,7 +790,8 @@ $('#pl').innerHTML=`<div class="res">${head('sv')}<h2>${msg}</h2><div class="big
 
 document.addEventListener('keydown',e=>{if($('#s-play').hidden||(e.target.closest&&e.target.closest('input')))return;
 if(PL.m==='bl'&&BL&&!BL.over){if(e.key==='ArrowLeft'){e.preventDefault();blAns(false)}if(e.key==='ArrowRight'){e.preventDefault();blAns(true)}}
-if(PL.m==='sv'&&SV&&SV.done&&e.key==='Enter'&&document.activeElement?.id!=='sv-nx'){e.preventDefault();svNext()}});
+if(PL.m==='sv'&&SV&&SV.done&&e.key==='Enter'&&document.activeElement?.id!=='sv-nx'){e.preventDefault();svNext()}
+if(PL.m==='pz'&&PZ&&PZ.done&&e.key==='Enter'&&document.activeElement?.id!=='pz-nx'){e.preventDefault();pzNext()}});
 
 /* ---------- hra pro víc hráčů ---------- */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
