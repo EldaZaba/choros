@@ -38,6 +38,17 @@ for k in range(0, len(want), 40):
         if p and p.get('pageimage'):
             lead[t] = p['pageimage']
 files = {s['latin']: (s.get('file') or lead.get(s['latin'])) for s in sp}
+# u druhů s nápovědou 'q' zkusíme na Commons najít názornější detail (listy, šišky, květ)
+for s in sp:
+    if s.get('q') and not s.get('file'):
+        try:
+            r = api('commons.wikimedia.org', {'list': 'search', 'srnamespace': '6', 'srlimit': '5',
+                                             'srsearch': s['q'] + ' filetype:bitmap -drawing -illustration -herbarium'})
+            hits = [h['title'][5:] for h in r['query'].get('search', []) if h['title'].lower().endswith(('.jpg', '.jpeg'))]
+            if hits:
+                files[s['latin']] = hits[0].replace(' ', '_')
+        except Exception as e:
+            print('search failed', s['latin'], e)
 
 meta = {}
 names = sorted({f for f in files.values() if f})

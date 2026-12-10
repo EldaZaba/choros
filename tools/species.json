@@ -9,7 +9,8 @@
   "i": 1,
   "c": "s",
   "n": "jedle bělokorá",
-  "latin": "Abies alba"
+  "latin": "Abies alba",
+  "q": "Abies alba branch cones"
  },
  {
   "i": 2,
@@ -21,7 +22,8 @@
   "i": 3,
   "c": "s",
   "n": "modřín opadavý",
-  "latin": "Larix decidua"
+  "latin": "Larix decidua",
+  "q": "Larix decidua cones needles"
  },
  {
   "i": 4,
@@ -39,7 +41,8 @@
   "i": 6,
   "c": "s",
   "n": "buk lesní",
-  "latin": "Fagus sylvatica"
+  "latin": "Fagus sylvatica",
+  "q": "Fagus sylvatica leaves"
  },
  {
   "i": 7,
@@ -63,19 +66,22 @@
   "i": 10,
   "c": "s",
   "n": "jírovec maďal",
-  "latin": "Aesculus hippocastanum"
+  "latin": "Aesculus hippocastanum",
+  "q": "Aesculus hippocastanum leaves flowers"
  },
  {
   "i": 11,
   "c": "s",
   "n": "habr obecný",
-  "latin": "Carpinus betulus"
+  "latin": "Carpinus betulus",
+  "q": "Carpinus betulus leaves"
  },
  {
   "i": 12,
   "c": "s",
   "n": "olše lepkavá",
-  "latin": "Alnus glutinosa"
+  "latin": "Alnus glutinosa",
+  "q": "Alnus glutinosa leaves cones"
  },
  {
   "i": 13,
@@ -129,7 +135,8 @@
   "i": 21,
   "c": "b",
   "n": "smetánka lékařská",
-  "latin": "Taraxacum officinale"
+  "latin": "Taraxacum officinale",
+  "q": "Taraxacum officinale flower"
  },
  {
   "i": 22,
@@ -165,7 +172,8 @@
   "i": 27,
   "c": "b",
   "n": "vlaštovičník větší",
-  "latin": "Chelidonium majus"
+  "latin": "Chelidonium majus",
+  "q": "Chelidonium majus flowers"
  },
  {
   "i": 28,
@@ -333,7 +341,8 @@
   "i": 55,
   "c": "z",
   "n": "zmije obecná",
-  "latin": "Vipera berus"
+  "latin": "Vipera berus",
+  "q": "Vipera berus portrait"
  },
  {
   "i": 56,
