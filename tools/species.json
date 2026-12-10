@@ -1,0 +1,386 @@
+[
+ {
+  "i": 0,
+  "c": "s",
+  "n": "smrk ztepilý",
+  "latin": "Picea abies"
+ },
+ {
+  "i": 1,
+  "c": "s",
+  "n": "jedle bělokorá",
+  "latin": "Abies alba"
+ },
+ {
+  "i": 2,
+  "c": "s",
+  "n": "borovice lesní",
+  "latin": "Pinus sylvestris"
+ },
+ {
+  "i": 3,
+  "c": "s",
+  "n": "modřín opadavý",
+  "latin": "Larix decidua"
+ },
+ {
+  "i": 4,
+  "c": "s",
+  "n": "tis červený",
+  "latin": "Taxus baccata"
+ },
+ {
+  "i": 5,
+  "c": "s",
+  "n": "dub letní",
+  "latin": "Quercus robur"
+ },
+ {
+  "i": 6,
+  "c": "s",
+  "n": "buk lesní",
+  "latin": "Fagus sylvatica"
+ },
+ {
+  "i": 7,
+  "c": "s",
+  "n": "bříza bělokorá",
+  "latin": "Betula pendula"
+ },
+ {
+  "i": 8,
+  "c": "s",
+  "n": "javor mléč",
+  "latin": "Acer platanoides"
+ },
+ {
+  "i": 9,
+  "c": "s",
+  "n": "lípa srdčitá",
+  "latin": "Tilia cordata"
+ },
+ {
+  "i": 10,
+  "c": "s",
+  "n": "jírovec maďal",
+  "latin": "Aesculus hippocastanum"
+ },
+ {
+  "i": 11,
+  "c": "s",
+  "n": "habr obecný",
+  "latin": "Carpinus betulus"
+ },
+ {
+  "i": 12,
+  "c": "s",
+  "n": "olše lepkavá",
+  "latin": "Alnus glutinosa"
+ },
+ {
+  "i": 13,
+  "c": "s",
+  "n": "jeřáb ptačí",
+  "latin": "Sorbus aucuparia"
+ },
+ {
+  "i": 14,
+  "c": "b",
+  "n": "podběl lékařský",
+  "latin": "Tussilago farfara"
+ },
+ {
+  "i": 15,
+  "c": "b",
+  "n": "sasanka hajní",
+  "latin": "Anemone nemorosa"
+ },
+ {
+  "i": 16,
+  "c": "b",
+  "n": "blatouch bahenní",
+  "latin": "Caltha palustris"
+ },
+ {
+  "i": 17,
+  "c": "b",
+  "n": "bledule jarní",
+  "latin": "Leucojum vernum"
+ },
+ {
+  "i": 18,
+  "c": "b",
+  "n": "sněženka podsněžník",
+  "latin": "Galanthus nivalis"
+ },
+ {
+  "i": 19,
+  "c": "b",
+  "n": "konvalinka vonná",
+  "latin": "Convallaria majalis"
+ },
+ {
+  "i": 20,
+  "c": "b",
+  "n": "prvosenka jarní",
+  "latin": "Primula veris"
+ },
+ {
+  "i": 21,
+  "c": "b",
+  "n": "smetánka lékařská",
+  "latin": "Taraxacum officinale"
+ },
+ {
+  "i": 22,
+  "c": "b",
+  "n": "kopřiva dvoudomá",
+  "latin": "Urtica dioica"
+ },
+ {
+  "i": 23,
+  "c": "b",
+  "n": "jitrocel kopinatý",
+  "latin": "Plantago lanceolata"
+ },
+ {
+  "i": 24,
+  "c": "b",
+  "n": "mák vlčí",
+  "latin": "Papaver rhoeas"
+ },
+ {
+  "i": 25,
+  "c": "b",
+  "n": "chrpa modrá",
+  "latin": "Centaurea cyanus"
+ },
+ {
+  "i": 26,
+  "c": "b",
+  "n": "kopretina bílá",
+  "latin": "Leucanthemum vulgare"
+ },
+ {
+  "i": 27,
+  "c": "b",
+  "n": "vlaštovičník větší",
+  "latin": "Chelidonium majus"
+ },
+ {
+  "i": 28,
+  "c": "h",
+  "n": "hřib smrkový",
+  "latin": "Boletus edulis"
+ },
+ {
+  "i": 29,
+  "c": "h",
+  "n": "muchomůrka zelená",
+  "latin": "Amanita phalloides"
+ },
+ {
+  "i": 30,
+  "c": "h",
+  "n": "muchomůrka červená",
+  "latin": "Amanita muscaria"
+ },
+ {
+  "i": 31,
+  "c": "h",
+  "n": "bedla vysoká",
+  "latin": "Macrolepiota procera"
+ },
+ {
+  "i": 32,
+  "c": "h",
+  "n": "liška obecná",
+  "latin": "Cantharellus cibarius"
+ },
+ {
+  "i": 33,
+  "c": "h",
+  "n": "václavka obecná",
+  "latin": "Armillaria mellea"
+ },
+ {
+  "i": 34,
+  "c": "h",
+  "n": "choroš šupinatý",
+  "latin": "Cerioporus squamosus"
+ },
+ {
+  "i": 35,
+  "c": "h",
+  "n": "troudnatec kopytovitý",
+  "latin": "Fomes fomentarius"
+ },
+ {
+  "i": 36,
+  "c": "z",
+  "n": "ježek západní",
+  "latin": "Erinaceus europaeus"
+ },
+ {
+  "i": 37,
+  "c": "z",
+  "n": "krtek obecný",
+  "latin": "Talpa europaea"
+ },
+ {
+  "i": 38,
+  "c": "z",
+  "n": "netopýr",
+  "latin": "Pipistrellus pipistrellus"
+ },
+ {
+  "i": 39,
+  "c": "z",
+  "n": "veverka obecná",
+  "latin": "Sciurus vulgaris"
+ },
+ {
+  "i": 40,
+  "c": "z",
+  "n": "liška obecná",
+  "latin": "Vulpes vulpes"
+ },
+ {
+  "i": 41,
+  "c": "z",
+  "n": "jezevec lesní",
+  "latin": "Meles meles"
+ },
+ {
+  "i": 42,
+  "c": "z",
+  "n": "srnec obecný",
+  "latin": "Capreolus capreolus"
+ },
+ {
+  "i": 43,
+  "c": "z",
+  "n": "prase divoké",
+  "latin": "Sus scrofa"
+ },
+ {
+  "i": 44,
+  "c": "z",
+  "n": "zajíc polní",
+  "latin": "Lepus europaeus"
+ },
+ {
+  "i": 45,
+  "c": "z",
+  "n": "sýkora koňadra",
+  "latin": "Parus major"
+ },
+ {
+  "i": 46,
+  "c": "z",
+  "n": "kos černý",
+  "latin": "Turdus merula"
+ },
+ {
+  "i": 47,
+  "c": "z",
+  "n": "červenka obecná",
+  "latin": "Erithacus rubecula"
+ },
+ {
+  "i": 48,
+  "c": "z",
+  "n": "strakapoud velký",
+  "latin": "Dendrocopos major"
+ },
+ {
+  "i": 49,
+  "c": "z",
+  "n": "káně lesní",
+  "latin": "Buteo buteo"
+ },
+ {
+  "i": 50,
+  "c": "z",
+  "n": "poštolka obecná",
+  "latin": "Falco tinnunculus"
+ },
+ {
+  "i": 51,
+  "c": "z",
+  "n": "sova pálená",
+  "latin": "Tyto alba"
+ },
+ {
+  "i": 52,
+  "c": "z",
+  "n": "ledňáček říční",
+  "latin": "Alcedo atthis"
+ },
+ {
+  "i": 53,
+  "c": "z",
+  "n": "vlaštovka obecná",
+  "latin": "Hirundo rustica"
+ },
+ {
+  "i": 54,
+  "c": "z",
+  "n": "jiřička obecná",
+  "latin": "Delichon urbicum"
+ },
+ {
+  "i": 55,
+  "c": "z",
+  "n": "zmije obecná",
+  "latin": "Vipera berus"
+ },
+ {
+  "i": 56,
+  "c": "z",
+  "n": "užovka obojková",
+  "latin": "Natrix natrix"
+ },
+ {
+  "i": 57,
+  "c": "z",
+  "n": "slepýš křehký",
+  "latin": "Anguis fragilis"
+ },
+ {
+  "i": 58,
+  "c": "z",
+  "n": "mlok skvrnitý",
+  "latin": "Salamandra salamandra"
+ },
+ {
+  "i": 59,
+  "c": "z",
+  "n": "ropucha obecná",
+  "latin": "Bufo bufo"
+ },
+ {
+  "i": 60,
+  "c": "z",
+  "n": "roháč obecný",
+  "latin": "Lucanus cervus"
+ },
+ {
+  "i": 61,
+  "c": "z",
+  "n": "slunéčko sedmitečné",
+  "latin": "Coccinella septempunctata"
+ },
+ {
+  "i": 62,
+  "c": "z",
+  "n": "babočka paví oko",
+  "latin": "Aglais io"
+ },
+ {
+  "i": 63,
+  "c": "z",
+  "n": "křižák obecný",
+  "latin": "Araneus diadematus"
+ }
+]
