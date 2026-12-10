@@ -10,7 +10,7 @@
   "c": "s",
   "n": "jedle bělokorá",
   "latin": "Abies alba",
-  "q": "Abies alba needles cones branch"
+  "q": "Abies alba twig needles"
  },
  {
   "i": 2,
@@ -42,7 +42,7 @@
   "c": "s",
   "n": "buk lesní",
   "latin": "Fagus sylvatica",
-  "q": "Fagus sylvatica leaves green spring"
+  "q": "Fagus sylvatica leaf green -purpurea -cuprea -copper"
  },
  {
   "i": 7,
@@ -74,7 +74,7 @@
   "c": "s",
   "n": "habr obecný",
   "latin": "Carpinus betulus",
-  "q": "Carpinus betulus leaves fruits"
+  "q": "Carpinus betulus leaf"
  },
  {
   "i": 12,
