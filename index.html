@@ -504,7 +504,7 @@ const MG=[()=>{const x=pick([0.5,1.5,2,2.5,3]);return[`Kolik ml je ${num(x)} l?`
 ()=>{const a=pick([2,3,4,5]);return[`Jaký objem má krychle s hranou ${a} cm?`,a**3+' cm³',[a*a+' cm³',a*3+' cm³',a*6+' cm³']]},
 ()=>{const h=pick([2,3,4]);return[`Kolik sekund mají ${h} hodiny?`,num(h*3600),[num(h*60),num(h*600),num(h*36000)]]},
 ()=>{const m=pick([6,7,8,9,12]),d=pick([2,3,4]);return[`Jaký je průměr čísel ${m-d}, ${m} a ${m+d}?`,m,[m+1,m-1,3*m]]}];
-MG.forEach(g=>{for(let k=0;k<4;k++){const [q,a,w]=g();if(!Q.some(o=>o.q===q))add('ma',q,a,w)}});
+MG.forEach(g=>{let n=0;for(let k=0;k<60&&n<4;k++){const [q,a,w]=g();if(Q.some(o=>o.q===q))continue;const L=Q.length;add('ma',q,a,w);if(Q.length>L)n++}});
 H('ma',`Doplň řadu: 2, 6, 12, 20, 30, ?|42|40|36|44|Rozdíly 4, 6, 8, 10, 12.
 Doplň řadu: 1, 1, 2, 3, 5, 8, 13, ?|21|20|18|26|Každé číslo je součet dvou předchozích.
 Doplň řadu: 3, 6, 11, 18, 27, ?|38|36|39|35|Rozdíly 3, 5, 7, 9, 11.
